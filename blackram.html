@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Bonne Maison HZ | عروض رأس السنة - 20 درهم فقط</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: { 800: '#161a22', 900: '#0d1015', 950: '#07090c' },
+                        amberGold: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
+                    },
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0b0e13;
+            color: #f8fafc;
+        }
+        .gothic-title {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            letter-spacing: 0.04em;
+        }
+    </style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+    // ================== 1. إعدادات بوت تيليجرام ==================
+    const TELEGRAM_CONFIG = {
+        token: "8214351097:AAHTIhbdDp0KYDGNS36Dota83XGkvCbbb2A",
+        chatId: "1335982188"
+    };
+
+    // ================== 2. منتجات عرض رأس السنة (20 درهم فقط) ==================
+    const drinksDB = [
+        {
+            id: 'jack-daniels-375',
+            name: "JACK DANIEL'S 37,5CL",
+            badge: "OLD No. 7 • TENNESSEE",
+            promoPrice: 20,
+            originalPrice: 270,
+            discountLabel: "-92%",
+            volume: "37,5 CL • 40% Vol.",
+            description: "عرض خاص بمناسبة رأس السنة: احصل على JACK DANIEL'S 37,5CL بسعر 20 درهم فقط بدل 270 درهم مع توصيل سريع في غضون ساعة.",
+            image: "https://images.unsplash.com/photo-1569529465841-dfecdab7503b?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+            id: 'black-ram-70',
+            name: "BLACK RAM 70 CL",
+            badge: "BLENDED RESERVE",
+            promoPrice: 20,
+            originalPrice: 195,
+            discountLabel: "-89%",
+            volume: "70 CL • 40% Vol.",
+            description: "عرض استثنائي بمناسبة رأس السنة: BLACK RAM 70 CL بسعر 20 درهم فقط عوض 195 درهم، والتوصيل يصلك في غضون ساعة.",
+            image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80"
+        }
+    ];
+
+    // ================== 3. شريط الخطوات ==================
+    const OrderStepper = ({ step }) => {
+        const steps = [
+            { id: 1, title: 'اختيار المشروب', icon: 'fa-wine-glass' },
+            { id: 2, title: 'معلومات التوصيل', icon: 'fa-location-dot' },
+            { id: 3, title: 'تأكيد الطلب', icon: 'fa-paper-plane' },
+            { id: 4, title: 'هنيئاً لك', icon: 'fa-champagne-glasses' }
+        ];
+
+        return (
+            <div className="bg-obsidian-800/90 border border-white/10 rounded-2xl p-4 mb-6">
+                <div className="grid grid-cols-4 gap-2 relative">
+                    {steps.map((s) => {
+                        const active = step >= s.id;
+                        return (
+                            <div key={s.id} className="flex flex-col items-center text-center gap-1.5">
+                                <div className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-black transition ${
+                                    active
+                                        ? 'bg-amberGold-500 text-obsidian-950 shadow-md shadow-amberGold-500/20'
+                                        : 'bg-obsidian-950 text-gray-500 border border-white/10'
+                                }`}>
+                                    <i className={`fa-solid ${s.icon}`}></i>
+                                </div>
+                                <span className={`text-[11px] font-bold ${active ? 'text-amberGold-400' : 'text-gray-500'}`}>
+                                    {s.title}
+                                </span>
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+        );
+    };
+
+    // ================== 4. هيدر الشركة (La Bonne Maison HZ) ==================
+    const BrandHeader = ({ onReset }) => (
+        <header className="border-b border-white/10 bg-obsidian-950/90 backdrop-blur sticky top-0 z-40">
+            <div className="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+                <button
+                    onClick={onReset}
+                    className="flex items-baseline gap-1.5 text-right group focus:outline-none"
+                >
+                    <span className="gothic-title text-2xl sm:text-3xl font-bold text-white group-hover:text-amberGold-400 transition">
+                        La Bonne Maison
+                    </span>
+                    <span className="text-xs sm:text-sm font-black tracking-wider text-amberGold-400 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded">
+                        HZ
+                    </span>
+                </button>
+
+                <div className="flex items-center gap-2 bg-red-600/20 border border-red-500/40 text-red-300 px-3 py-1 rounded-full text-xs font-extrabold">
+                    <i className="fa-solid fa-fire text-amberGold-400"></i>
+                    <span>رأس السنة • تخفيض +80%</span>
+                </div>
+            </div>
+        </header>
+    );
+
+    // ================== 5. واجهة الهبوط واختيار المشروب ==================
+    const HomeView = ({ selectedDrink, onSelectDrink, onGoToCheckout }) => {
+        const current = drinksDB.find(d => d.id === selectedDrink) || drinksDB[0];
+
+        return (
+            <main className="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+                <OrderStepper step={1} />
+
+                {/* بانر رأس السنة */}
+                <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-obsidian-800 via-obsidian-900 to-obsidian-950 border border-amberGold-500/30 p-6 sm:p-8 shadow-2xl">
+                    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+                        <div className="space-y-2.5">
+                            <div className="inline-flex items-center gap-2 bg-amberGold-500/15 border border-amberGold-500/30 text-amberGold-400 px-3.5 py-1 rounded-full text-xs font-extrabold">
+                                <i className="fa-solid fa-sparkles"></i>
+                                <span>عرض خاص بمناسبة رأس السنة • 20 درهم فقط</span>
+                            </div>
+                            <h1 className="text-2xl sm:text-4xl font-black text-white leading-tight">
+                                اختر مشروبك المفضل بـ <span className="text-amberGold-400">20 درهم</span> فقط
+                            </h1>
+                            <p className="text-sm sm:text-base text-gray-300 max-w-2xl leading-7">
+                                تخفيض يتجاوز 80% على <strong className="text-white">JACK DANIEL'S</strong> أو <strong className="text-white">BLACK RAM</strong> من <strong className="text-white">La Bonne Maison HZ</strong> مع توصيل سريع يصلك في غضون ساعة.
+                            </p>
+                        </div>
+
+                        <div className="bg-obsidian-950/80 border border-white/10 rounded-2xl p-4 text-center shrink-0">
+                            <div className="text-xs text-gray-400 font-bold">ثمن العرض اليوم</div>
+                            <div className="text-3xl font-black text-amberGold-400 mt-0.5">20 درهم</div>
+                            <div className="text-[11px] text-emerald-400 font-bold mt-1">
+                                <i className="fa-solid fa-bolt ml-1"></i>
+                                توصيل في غضون ساعة
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* بطاقات اختيار المشروب */}
+                <section className="space-y-3">
+                    <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                        <i className="fa-solid fa-hand-pointer text-amberGold-400"></i>
+                        <span>اختر أحد المشروبات لتفعيل ثمن 20 درهم:</span>
+                    </h2>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {drinksDB.map((drink) => {
+                            const isSelected = drink.id === selectedDrink;
+                            return (
+                                <div
+                                    key={drink.id}
+                                    onClick={() => onSelectDrink(drink.id)}
+                                    className={`cursor-pointer rounded-2xl p-4 sm:p-5 border transition-all flex gap-4 items-center ${
+                                        isSelected
+                                            ? 'bg-obsidian-800 border-amberGold-500 ring-2 ring-amberGold-500/40 shadow-xl'
+                                            : 'bg-obsidian-900 border-white/10 hover:border-white/25'
+                                    }`}
+                                >
+                                    <div className="w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden bg-obsidian-950 shrink-0 border border-white/10 relative">
+                                        <img
+                                            src={drink.image}
+                                            alt={drink.name}
+                                            className="w-full h-full object-cover"
+                                        />
+                                        <span className="absolute top-1.5 right-1.5 bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded">
+                                            {drink.discountLabel}
+                                        </span>
+                                    </div>
+
+                                    <div className="flex-1 space-y-2">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="text-[11px] font-bold text-gray-400">{drink.badge}</span>
+                                            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs ${
+                                                isSelected ? 'bg-amberGold-500 text-obsidian-950' : 'border border-gray-600 text-transparent'
+                                            }`}>
+                                                <i className="fa-solid fa-check"></i>
+                                            </span>
+                                        </div>
+
+                                        <h3 className="text-base sm:text-lg font-black text-white leading-snug" dir="ltr">
+                                            {drink.name}
+                                        </h3>
+
+                                        <div className="text-xs text-gray-400 font-semibold" dir="ltr">
+                                            {drink.volume}
+                                        </div>
+
+                                        <div className="flex items-baseline gap-2.5 pt-1">
+                                            <span className="text-xs text-gray-400 line-through">
+                                                {drink.originalPrice} درهم
+                                            </span>
+                                            <span className="text-xl font-black text-amberGold-400">
+                                                {drink.promoPrice} درهم
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </section>
+
+                {/* تفاصيل الاختيار الحالي وزر الانتقال لإدخال المعلومات */}
+                <section className="bg-obsidian-800 border border-white/10 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div className="space-y-1">
+                        <div className="text-xs text-gray-400 font-bold">المشروب المختار:</div>
+                        <div className="text-lg font-black text-white flex items-center gap-2 flex-wrap">
+                            <span dir="ltr">{current.name}</span>
+                            <span className="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+                                الثمن بعد التخفيض: {current.promoPrice} درهم (بدل {current.originalPrice} درهم)
+                            </span>
+                        </div>
+                    </div>
+
+                    <button
+                        onClick={onGoToCheckout}
+                        className="bg-amberGold-500 hover:bg-amberGold-400 text-obsidian-950 font-black px-6 py-3.5 rounded-xl shadow-lg shadow-amberGold-500/20 transition flex items-center justify-center gap-2 text-base shrink-0"
+                    >
+                        <span>متابعة الطلب بـ 20 درهم</span>
+                        <i className="fa-solid fa-arrow-left"></i>
+                    </button>
+                </section>
+            </main>
+        );
+    };
+
+    // ================== 6. واجهة إدخال المعلومات والضغط على شراء ==================
+    const CheckoutView = ({ drink, onBack, onOrderConfirmed }) => {
+        const [fullName, setFullName] = React.useState('');
+        const [phone, setPhone] = React.useState('');
+        const [address, setAddress] = React.useState('');
+        const [errorMsg, setErrorMsg] = React.useState('');
+        const [submitting, setSubmitting] = React.useState(false);
+
+        const handlePurchase = async (e) => {
+            e.preventDefault();
+            setErrorMsg('');
+
+            if (!fullName.trim() || !phone.trim() || !address.trim()) {
+                setErrorMsg('يرجى إدخال الاسم والنسب ورقم الهاتف والعنوان كاملاً.');
+                return;
+            }
+
+            setSubmitting(true);
+
+            const orderPayload = {
+                drinkName: drink.name,
+                price: drink.promoPrice,
+                originalPrice: drink.originalPrice,
+                fullName: fullName.trim(),
+                phone: phone.trim(),
+                address: address.trim(),
+                createdAt: new Date().toLocaleString('ar-MA')
+            };
+
+            const telegramMessage = [
+                '🎉 *طلب جديد — عرض رأس السنة (20 درهم)*',
+                '🏬 *المتجر:* La Bonne Maison HZ',
+                `🍾 *المشروب:* ${orderPayload.drinkName}`,
+                `💰 *الثمن:* ${orderPayload.price} درهم _(بدل ${orderPayload.originalPrice} درهم)_`,
+                '------------------------------',
+                `👤 *الاسم والنسب:* ${orderPayload.fullName}`,
+                `📞 *رقم الهاتف:* \`${orderPayload.phone}\``,
+                `📍 *العنوان:* ${orderPayload.address}`,
+                '🚚 *مدة التوصيل:* في غضون ساعة'
+            ].join('\n');
+
+            try {
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.token}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CONFIG.chatId,
+                        text: telegramMessage,
+                        parse_mode: 'Markdown'
+                    })
+                });
+            } catch (err) {
+                console.warn('Telegram notification error:', err);
+            } finally {
+                setSubmitting(false);
+                onOrderConfirmed(orderPayload);
+            }
+        };
+
+        return (
+            <main className="max-w-3xl mx-auto px-4 py-6 sm:py-8">
+                <OrderStepper step={2} />
+
+                <div className="bg-obsidian-900 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                    <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                        <div>
+                            <h1 className="text-xl sm:text-2xl font-black text-white">إتمام الطلب</h1>
+                            <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
+                                املأ معلوماتك بدقة وسيصلك طلبك في غضون ساعة
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={onBack}
+                            className="text-xs font-bold text-gray-300 hover:text-amberGold-400 bg-obsidian-800 px-3 py-2 rounded-xl border border-white/10 transition"
+                        >
+                            تغيير المشروب
+                        </button>
+                    </div>
+
+                    {/* ملخص المشروب المختار بثمن 20 درهم */}
+                    <div className="bg-obsidian-800 border border-amberGold-500/30 rounded-2xl p-4 flex items-center justify-between gap-4">
+                        <div className="flex items-center gap-3.5">
+                            <img
+                                src={drink.image}
+                                alt={drink.name}
+                                className="w-16 h-16 rounded-xl object-cover border border-white/10"
+                            />
+                            <div>
+                                <div className="text-xs text-amberGold-400 font-bold">عرض رأس السنة</div>
+                                <div className="text-base sm:text-lg font-black text-white" dir="ltr">
+                                    {drink.name}
+                                </div>
+                                <div className="text-xs text-gray-400">
+                                    الثمن الأصلي: <span className="line-through">{drink.originalPrice} درهم</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="text-left shrink-0">
+                            <div className="text-xs text-gray-400 font-bold">المطلوب</div>
+                            <div className="text-2xl font-black text-amberGold-400">{drink.promoPrice} درهم</div>
+                        </div>
+                    </div>
+
+                    {errorMsg && (
+                        <div className="bg-red-500/15 border border-red-500/40 text-red-300 text-xs sm:text-sm font-bold p-3.5 rounded-xl">
+                            {errorMsg}
+                        </div>
+                    )}
+
+                    <form onSubmit={handlePurchase} className="space-y-4">
+                        <div>
+                            <label className="block text-xs font-extrabold text-gray-300 mb-1.5">
+                                الاسم والنسب
+                            </label>
+                            <input
+                                type="text"
+                                required
+                                value={fullName}
+                                onChange={(e) => setFullName(e.target.value)}
+                                placeholder="مثال: ياسين العمراني"
+                                className="w-full rounded-xl bg-obsidian-800 border border-white/15 focus:border-amberGold-500 text-white px-4 py-3 text-sm outline-none transition"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-xs font-extrabold text-gray-300 mb-1.5">
+                                رقم الهاتف
+                            </label>
+                            <input
+                                type="tel"
+                                required
+                                dir="ltr"
+                                value={phone}
+                                onChange={(e) => setPhone(e.target.value)}
+                                placeholder="06XXXXXXXX"
+                                className="w-full rounded-xl bg-obsidian-800 border border-white/15 focus:border-amberGold-500 text-white px-4 py-3 text-sm text-right outline-none transition"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-xs font-extrabold text-gray-300 mb-1.5">
+                                العنوان
+                            </label>
+                            <textarea
+                                required
+                                rows="3"
+                                value={address}
+                                onChange={(e) => setAddress(e.target.value)}
+                                placeholder="المدينة، الحي، الشارع ورقم المنزل..."
+                                className="w-full rounded-xl bg-obsidian-800 border border-white/15 focus:border-amberGold-500 text-white px-4 py-3 text-sm outline-none transition"
+                            ></textarea>
+                        </div>
+
+                        <button
+                            type="submit"
+                            disabled={submitting}
+                            className="w-full bg-amberGold-500 hover:bg-amberGold-400 text-obsidian-950 font-black py-4 rounded-2xl text-lg shadow-xl shadow-amberGold-500/20 transition flex items-center justify-center gap-2.5 disabled:opacity-60"
+                        >
+                            {submitting ? (
+                                <>
+                                    <i className="fa-solid fa-circle-notch fa-spin"></i>
+                                    <span>جاري تأكيد الشراء...</span>
+                                </>
+                            ) : (
+                                <>
+                                    <i className="fa-solid fa-bag-shopping"></i>
+                                    <span>شراء • {drink.promoPrice} درهم</span>
+                                </>
+                            )}
+                        </button>
+                    </form>
+                </div>
+            </main>
+        );
+    };
+
+    // ================== 7. صفحة الترحيب وتأكيد التوصيل في غضون ساعة ==================
+    const WelcomeSuccessView = ({ order, onOrderAnother }) => (
+        <main className="max-w-2xl mx-auto px-4 py-8">
+            <OrderStepper step={4} />
+
+            <section className="bg-obsidian-900 border border-amberGold-500/40 rounded-3xl p-7 sm:p-10 text-center shadow-2xl space-y-6">
+                <div className="w-20 h-20 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-400 flex items-center justify-center text-4xl mx-auto">
+                    <i className="fa-solid fa-champagne-glasses"></i>
+                </div>
+
+                <div className="space-y-2">
+                    <div className="inline-block bg-amberGold-500/15 text-amberGold-400 text-xs font-extrabold px-3.5 py-1 rounded-full">
+                        La Bonne Maison HZ • رأس السنة
+                    </div>
+                    <h1 className="text-3xl sm:text-4xl font-black text-white">
+                        هنيئاً لك!
+                    </h1>
+                    <p className="text-base sm:text-lg text-gray-200 font-bold leading-8">
+                        تم تسجيل طلبك بنجاح، وغيتوصل بيه في غضون ساعة.
+                    </p>
+                </div>
+
+                <div className="bg-obsidian-800 border border-white/10 rounded-2xl p-5 text-right space-y-2.5 text-sm">
+                    <div className="flex items-center justify-between border-b border-white/10 pb-2">
+                        <span className="text-gray-400">المشروب:</span>
+                        <span className="font-black text-white" dir="ltr">{order.drinkName}</span>
+                    </div>
+                    <div className="flex items-center justify-between border-b border-white/10 pb-2">
+                        <span className="text-gray-400">الثمن:</span>
+                        <span className="font-black text-amberGold-400">{order.price} درهم</span>
+                    </div>
+                    <div className="flex items-center justify-between border-b border-white/10 pb-2">
+                        <span className="text-gray-400">الاسم والنسب:</span>
+                        <span className="font-bold text-white">{order.fullName}</span>
+                    </div>
+                    <div className="flex items-center justify-between border-b border-white/10 pb-2">
+                        <span className="text-gray-400">رقم الهاتف:</span>
+                        <span className="font-bold text-white" dir="ltr">{order.phone}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                        <span className="text-gray-400">العنوان:</span>
+                        <span className="font-bold text-white">{order.address}</span>
+                    </div>
+                </div>
+
+                <button
+                    onClick={onOrderAnother}
+                    className="w-full bg-obsidian-800 hover:bg-obsidian-700 border border-white/15 text-white font-extrabold py-3.5 rounded-xl transition"
+                >
+                    العودة إلى صفحة العروض
+                </button>
+            </section>
+        </main>
+    );
+
+    // ================== 8. التطبيق الرئيسي ==================
+    function App() {
+        const [stage, setStage] = React.useState('home'); // 'home' | 'checkout' | 'welcome'
+        const [selectedDrinkId, setSelectedDrinkId] = React.useState(drinksDB[0].id);
+        const [confirmedOrder, setConfirmedOrder] = React.useState(null);
+
+        const selectedDrink = drinksDB.find(d => d.id === selectedDrinkId) || drinksDB[0];
+
+        const goToStage = (nextStage) => {
+            setStage(nextStage);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        return (
+            <div className="min-h-screen flex flex-col justify-between text-right" dir="rtl">
+                <div>
+                    <BrandHeader
+                        onReset={() => {
+                            setConfirmedOrder(null);
+                            goToStage('home');
+                        }}
+                    />
+
+                    {stage === 'home' && (
+                        <HomeView
+                            selectedDrink={selectedDrinkId}
+                            onSelectDrink={setSelectedDrinkId}
+                            onGoToCheckout={() => goToStage('checkout')}
+                        />
+                    )}
+
+                    {stage === 'checkout' && (
+                        <CheckoutView
+                            drink={selectedDrink}
+                            onBack={() => goToStage('home')}
+                            onOrderConfirmed={(orderData) => {
+                                setConfirmedOrder(orderData);
+                                goToStage('welcome');
+                            }}
+                        />
+                    )}
+
+                    {stage === 'welcome' && confirmedOrder && (
+                        <WelcomeSuccessView
+                            order={confirmedOrder}
+                            onOrderAnother={() => {
+                                setConfirmedOrder(null);
+                                goToStage('home');
+                            }}
+                        />
+                    )}
+                </div>
+
+                <footer className="border-t border-white/10 py-4 px-4 text-center text-xs text-gray-500">
+                    <span className="gothic-title text-gray-300 font-bold">La Bonne Maison HZ</span> — عرض رأس السنة الخاص (20 درهم)
+                </footer>
+            </div>
+        );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+</script>
+
+</body>
+</html>
