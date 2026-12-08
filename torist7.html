@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morocco Travel Guide | Rabat, Salé, Témara &amp; Marrakech</title>
+  <meta name="description" content="Guides pratiques et itinéraires détaillés pour visiter Rabat, Salé, la côte de surf de Témara et Marrakech au Maroc." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            paper: '#faf8f4',
+            ink: '#132a35',
+            ochre: '#b8502c',
+            ochreDark: '#8c3a1d',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #faf8f4;
+      color: #132a35;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useMemo, useEffect } = React;
+
+    const SITE_CONFIG = {
+      brandName: 'Morocco Travel Guide',
+      brandSub: 'Guides pratiques & itinéraires • Rabat, Salé, Témara & Marrakech',
+      contactEmail: 'contact@moroccotravelguide.example',
+      navHome: 'Accueil & Guides',
+      navAbout: 'À propos',
+      navContact: 'Contact',
+      navPrivacy: 'Confidentialité',
+      navTerms: 'Conditions',
+      badge: 'Ressource voyage indépendante • Édition francophone',
+      heroTitle: 'Guides pratiques et articles détaillés pour explorer les villes, côtes et cultures du Maroc',
+      heroDesc: 'Des repères clairs et structurés pour organiser votre séjour à Rabat, Salé, sur la côte de surf de Témara et à Marrakech : rythmes de visite, saisons, déplacements et expériences locales.',
+      searchPlaceholder: 'Rechercher un guide (ex. : Rabat, surf, Marrakech, transport)...',
+      allCats: 'Tout',
+      catHeritage: 'Villes & Patrimoine',
+      catSurf: 'Surf & Côte',
+      catItinerary: 'Itinéraires',
+      catTransport: 'Transport & Conseils',
+      readMore: 'Lire le guide complet',
+      loadMore: 'Plus d’articles',
+      showingCount: 'Affichage de',
+      ofCount: 'sur',
+      articlesWord: 'guides',
+      backToList: 'Retour à tous les guides',
+      publishedOn: 'Publié le',
+      aboutTitle: 'À propos de nous',
+      aboutP1: 'Morocco Travel Guide est une publication indépendante consacrée aux guides de voyage pratiques, repères culturels, itinéraires côtiers et conseils d’organisation au Maroc, avec un accent particulier sur Rabat, Salé, Témara et Marrakech.',
+      aboutP2: 'Notre objectif est d’aider les voyageurs internationaux à préparer des séjours fluides, réalistes et respectueux des lieux et des habitants.',
+      contactTitle: 'Contactez-nous',
+      contactDesc: 'Pour toute question éditoriale, suggestion d’itinéraire ou demande de partenariat, écrivez-nous à :',
+      formName: 'Nom complet',
+      formEmail: 'Adresse e-mail',
+      formMsg: 'Votre message...',
+      formBtn: 'Envoyer le message',
+      privacyTitle: 'Politique de confidentialité',
+      privacyP1: 'Nous respectons la vie privée de nos visiteurs et expliquons ici de manière transparente comment les données de navigation et les cookies peuvent être utilisés.',
+      privacyH2: 'Cookies et régies publicitaires tierces',
+      privacyP2: 'Ce site peut utiliser des cookies pour analyser la fréquentation et améliorer l’expérience de lecture. Des régies publicitaires tierces telles que Google AdSense peuvent également diffuser des annonces et utiliser des cookies associés conformément à leurs règles.',
+      privacyP3: 'Vous pouvez gérer ou désactiver les cookies publicitaires à tout moment via les paramètres de votre navigateur ou les paramètres des annonces Google.',
+      termsTitle: 'Conditions d’utilisation',
+      termsP1: 'En consultant ce site, vous acceptez les présentes conditions d’utilisation. Tous les articles et itinéraires sont publiés à titre informatif général pour aider à la préparation de voyage.',
+      termsP2: 'La reproduction intégrale ou l’exploitation commerciale non autorisée des textes est interdite, et le contenu peut être mis à jour périodiquement.',
+      cookieText: 'Ce site utilise des cookies essentiels et d’analyse pour améliorer votre expérience.',
+      cookieAccept: 'Accepter',
+      footerRights: '© 2026 Morocco Travel Guide • Tous droits réservés',
+    };
+
+    const ARTICLES = [
+      {
+        id: 'rabat-sale-hidden-gems',
+        categoryKey: 'heritage',
+        readTime: '9 min de lecture',
+        date: '2026-11-20',
+        image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=80',
+        title: '12 trésors cachés à Rabat et Salé que la plupart des touristes manquent',
+        excerpt: 'Un guide pratique et approfondi pour découvrir des ruelles calmes, des perspectives sur l’estuaire du Bouregreg, des jardins historiques et des quartiers authentiques entre Rabat et Salé.',
+        sections: [
+          {
+            heading: '1. Pourquoi Rabat et Salé gagnent à être explorés sans précipitation',
+            body: 'Situées face à face de part et d’autre de l’embouchure du fleuve Bouregreg, Rabat et Salé offrent un rythme plus posé où la brise atlantique, les remparts anciens, les espaces verts et une vie urbaine quotidienne se côtoient sans saturation touristique.'
+          },
+          {
+            heading: '2. Coins paisibles autour de la Kasbah des Oudayas et du Bouregreg',
+            body: 'Arriver tôt le matin permet de découvrir les jardins andalous dans une atmosphère calme et de profiter d’une vue dégagée sur Salé de l’autre côté de l’estuaire.'
+          }
+        ]
+      },
+      {
+        id: 'surf-guide-rabat-temara',
+        categoryKey: 'surf',
+        readTime: '8 min de lecture',
+        date: '2026-11-18',
+        image: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1000&q=80',
+        title: 'Guide du surf pour débutants à Rabat et Témara : plages et saisons idéales',
+        excerpt: 'Tout ce qu’il faut savoir avant une première session de surf sur la côte atlantique entre Rabat et Témara : plages, conditions saisonnières, sécurité et équipement.',
+        sections: [
+          {
+            heading: '1. Pourquoi la côte de Rabat à Témara séduit les débutants',
+            body: 'Le littoral qui s’étend de Rabat vers Témara offre un accès pratique à l’océan pour alterner découvertes culturelles et sessions à l’eau selon les marées et la houle.'
+          }
+        ]
+      },
+      {
+        id: 'marrakech-3-days-itinerary',
+        categoryKey: 'itinerary',
+        readTime: '9 min de lecture',
+        date: '2026-11-15',
+        image: 'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1000&q=80',
+        title: 'Itinéraire Marrakech 3 jours : médina, jardins et excursion dans l’Atlas',
+        excerpt: 'Un programme détaillé et équilibré sur trois jours à Marrakech combinant patrimoine architectural, jardins apaisants, vie artisanale et escapade d’une journée dans l’Atlas.',
+        sections: [
+          {
+            heading: '1. Comment structurer trois jours à Marrakech sans s’épuiser',
+            body: 'Réserver les matinées aux sites architecturaux et garder le milieu de journée pour des pauses ombragées permet de profiter de la ville à un rythme confortable.'
+          }
+        ]
+      }
+    ];
+
+    function parseHashRoute() {
+      const clean = (window.location.hash || '').replace(/^#\/?/, '');
+      if (!clean) return { page: 'home', articleId: null };
+      if (clean.startsWith('guide/')) {
+        const articleId = clean.replace('guide/', '').trim();
+        return { page: 'article', articleId: articleId || null };
+      }
+      if (['about', 'contact', 'privacy', 'terms'].includes(clean)) {
+        return { page: clean, articleId: null };
+      }
+      return { page: 'home', articleId: null };
+    }
+
+    function Header({ page, onNavigate }) {
+      const navItems = [
+        { id: 'home', label: SITE_CONFIG.navHome },
+        { id: 'about', label: SITE_CONFIG.navAbout },
+        { id: 'contact', label: SITE_CONFIG.navContact },
+        { id: 'privacy', label: SITE_CONFIG.navPrivacy },
+        { id: 'terms', label: SITE_CONFIG.navTerms },
+      ];
+
+      return (
+        <header className="bg-ink text-white sticky top-0 z-40 shadow">
+          <div className="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+            <button type="button" onClick={() => onNavigate('home')} className="flex items-center gap-3 text-left">
+              <span className="w-10 h-10 rounded-xl bg-ochre flex items-center justify-center text-white shrink-0">
+                <i className="fa-solid fa-compass"></i>
+              </span>
+              <div>
+                <div className="font-extrabold text-lg leading-tight">{SITE_CONFIG.brandName}</div>
+                <div className="text-xs text-amber-200/85">{SITE_CONFIG.brandSub}</div>
+              </div>
+            </button>
+
+            <nav className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-bold">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className={`px-3 py-2 rounded-lg transition ${
+                    page === item.id ? 'bg-ochre text-white' : 'text-white/85 hover:bg-white/10'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+          </div>
+        </header>
+      );
+    }
+
+    function HomeArticlesView({ onOpenArticle }) {
+      const PAGE_SIZE = 6;
+      const [query, setQuery] = useState('');
+      const [selectedCat, setSelectedCat] = useState('all');
+      const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+      const categories = [
+        { key: 'all', label: SITE_CONFIG.allCats },
+        { key: 'heritage', label: SITE_CONFIG.catHeritage },
+        { key: 'surf', label: SITE_CONFIG.catSurf },
+        { key: 'itinerary', label: SITE_CONFIG.catItinerary },
+        { key: 'transport', label: SITE_CONFIG.catTransport },
+      ];
+
+      const catLabelMap = {
+        heritage: SITE_CONFIG.catHeritage,
+        surf: SITE_CONFIG.catSurf,
+        itinerary: SITE_CONFIG.catItinerary,
+        transport: SITE_CONFIG.catTransport,
+      };
+
+      const filtered = useMemo(() => {
+        return ARTICLES.filter((art) => {
+          const matchCat = selectedCat === 'all' || art.categoryKey === selectedCat;
+          const q = query.trim().toLowerCase();
+          const matchQuery = !q || art.title.toLowerCase().includes(q) || art.excerpt.toLowerCase().includes(q);
+          return matchCat && matchQuery;
+        });
+      }, [query, selectedCat]);
+
+      const visibleArticles = filtered.slice(0, visibleCount);
+      const remainingCount = Math.max(0, filtered.length - visibleArticles.length);
+
+      return (
+        <main className="max-w-6xl mx-auto px-4 py-10 space-y-10">
+          <section className="bg-white rounded-3xl p-7 sm:p-10 border border-slate-200/80 shadow-sm space-y-5">
+            <span className="inline-block bg-amber-100 text-ochreDark text-xs font-extrabold px-3.5 py-1.5 rounded-full">
+              {SITE_CONFIG.badge}
+            </span>
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-ink leading-tight">{SITE_CONFIG.heroTitle}</h1>
+            <p className="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">{SITE_CONFIG.heroDesc}</p>
+
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                placeholder={SITE_CONFIG.searchPlaceholder}
+                className="flex-1 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-ochre"
+              />
+              <div className="flex flex-wrap gap-2">
+                {categories.map((cat) => (
+                  <button
+                    key={cat.key}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCat(cat.key);
+                      setVisibleCount(PAGE_SIZE);
+                    }}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
+                      selectedCat === cat.key
+                        ? 'bg-ink text-white border-ink'
+                        : 'bg-paper text-ink border-slate-200 hover:border-ochre'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="space-y-8">
+            <div className="text-xs sm:text-sm font-bold text-slate-600 px-1">
+              {SITE_CONFIG.showingCount} <span className="text-ink font-extrabold">{visibleArticles.length}</span>{' '}
+              {SITE_CONFIG.ofCount} <span className="text-ink font-extrabold">{filtered.length}</span>{' '}
+              {SITE_CONFIG.articlesWord}
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {visibleArticles.map((article) => (
+                <article
+                  key={article.id}
+                  className="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition flex flex-col justify-between"
+                >
+                  <div>
+                    <img src={article.image} alt={article.title} className="w-full h-48 object-cover" />
+                    <div className="p-5 space-y-3">
+                      <div className="flex items-center justify-between text-xs text-slate-500 font-bold">
+                        <span className="text-ochreDark">{catLabelMap[article.categoryKey]}</span>
+                        <span>{article.readTime}</span>
+                      </div>
+                      <h2 className="text-lg font-extrabold text-ink leading-snug">{article.title}</h2>
+                      <p className="text-sm text-slate-600 leading-relaxed">{article.excerpt}</p>
+                    </div>
+                  </div>
+                  <div className="px-5 pb-5">
+                    <button
+                      type="button"
+                      onClick={() => onOpenArticle(article)}
+                      className="w-full bg-ink hover:bg-ochre text-white font-bold py-2.5 px-4 rounded-xl text-sm transition"
+                    >
+                      {SITE_CONFIG.readMore}
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {remainingCount > 0 && (
+              <div className="flex justify-center pt-2">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                  className="bg-ochre hover:bg-ochreDark text-white font-extrabold px-8 py-3.5 rounded-2xl text-sm sm:text-base shadow-md transition inline-flex items-center gap-2.5"
+                >
+                  <i className="fa-solid fa-layer-group"></i>
+                  <span>{SITE_CONFIG.loadMore}</span>
+                </button>
+              </div>
+            )}
+          </section>
+        </main>
+      );
+    }
+
+    function ArticleDetailView({ article, onBack }) {
+      if (!article) {
+        return (
+          <main className="max-w-4xl mx-auto px-4 py-10">
+            <button type="button" onClick={onBack} className="mb-6 inline-flex items-center gap-2 text-sm font-bold text-ink hover:text-ochre">
+              <i className="fa-solid fa-arrow-left"></i>
+              {SITE_CONFIG.backToList}
+            </button>
+            <div className="bg-white rounded-3xl p-8 border border-slate-200 space-y-3">
+              <h1 className="text-2xl font-extrabold text-ink">Guide introuvable</h1>
+            </div>
+          </main>
+        );
+      }
+
+      return (
+        <main className="max-w-4xl mx-auto px-4 py-10">
+          <button type="button" onClick={onBack} className="mb-6 inline-flex items-center gap-2 text-sm font-bold text-ink hover:text-ochre">
+            <i className="fa-solid fa-arrow-left"></i>
+            {SITE_CONFIG.backToList}
+          </button>
+
+          <article className="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm">
+            <img src={article.image} alt={article.title} className="w-full h-72 object-cover" />
+            <div className="p-6 sm:p-10 space-y-6">
+              <div className="text-xs font-bold text-slate-500">
+                {SITE_CONFIG.publishedOn} {article.date} • {article.readTime}
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-ink leading-snug">{article.title}</h1>
+              <p className="text-base text-slate-700 leading-relaxed border-l-4 border-ochre pl-4">{article.excerpt}</p>
+              <div className="space-y-6 pt-2">
+                {article.sections.map((sec, idx) => (
+                  <section key={idx} className="space-y-2">
+                    <h2 className="text-xl font-extrabold text-ink">{sec.heading}</h2>
+                    <p className="text-slate-700 leading-8 text-sm sm:text-base">{sec.body}</p>
+                  </section>
+                ))}
+              </div>
+            </div>
+          </article>
+        </main>
+      );
+    }
+
+    function StaticLegalPage({ page }) {
+      const [name, setName] = useState('');
+      const [email, setEmail] = useState('');
+      const [msg, setMsg] = useState('');
+
+      if (page === 'about') {
+        return (
+          <main className="max-w-4xl mx-auto px-4 py-10">
+            <div className="bg-white rounded-3xl p-8 border border-slate-200 space-y-4 leading-8">
+              <h1 className="text-2xl font-extrabold text-ink">{SITE_CONFIG.aboutTitle}</h1>
+              <p>{SITE_CONFIG.aboutP1}</p>
+              <p>{SITE_CONFIG.aboutP2}</p>
+            </div>
+          </main>
+        );
+      }
+
+      if (page === 'contact') {
+        const mailHref = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
+          `Contact - ${name || 'Visiteur'}`
+        )}&body=${encodeURIComponent(`${msg}\n\nDe: ${name} (${email})`)}`;
+
+        return (
+          <main className="max-w-4xl mx-auto px-4 py-10">
+            <div className="bg-white rounded-3xl p-8 border border-slate-200 space-y-6">
+              <div>
+                <h1 className="text-2xl font-extrabold text-ink">{SITE_CONFIG.contactTitle}</h1>
+                <p className="text-sm text-slate-600 mt-1">
+                  {SITE_CONFIG.contactDesc}
+                  <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="font-bold text-ochreDark mx-1 underline">
+                    {SITE_CONFIG.contactEmail}
+                  </a>
+                </p>
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  window.location.href = mailHref;
+                }}
+                className="space-y-4"
+              >
+                <input required value={name} onChange={(e) => setName(e.target.value)} type="text" placeholder={SITE_CONFIG.formName} className="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm" />
+                <input required value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder={SITE_CONFIG.formEmail} className="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm" />
+                <textarea required value={msg} onChange={(e) => setMsg(e.target.value)} rows="4" placeholder={SITE_CONFIG.formMsg} className="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm"></textarea>
+                <button type="submit" className="bg-ochre hover:bg-ochreDark text-white font-bold px-6 py-2.5 rounded-xl text-sm">
+                  {SITE_CONFIG.formBtn}
+                </button>
+              </form>
+            </div>
+          </main>
+        );
+      }
+
+      if (page === 'privacy') {
+        return (
+          <main className="max-w-4xl mx-auto px-4 py-10">
+            <div className="bg-white rounded-3xl p-8 border border-slate-200 space-y-4 leading-8 text-sm sm:text-base">
+              <h1 className="text-2xl font-extrabold text-ink">{SITE_CONFIG.privacyTitle}</h1>
+              <p>{SITE_CONFIG.privacyP1}</p>
+              <h2 className="text-lg font-extrabold text-ink">{SITE_CONFIG.privacyH2}</h2>
+              <p>{SITE_CONFIG.privacyP2}</p>
+              <p>{SITE_CONFIG.privacyP3}</p>
+            </div>
+          </main>
+        );
+      }
+
+      return (
+        <main className="max-w-4xl mx-auto px-4 py-10">
+          <div className="bg-white rounded-3xl p-8 border border-slate-200 space-y-4 leading-8 text-sm sm:text-base">
+            <h1 className="text-2xl font-extrabold text-ink">{SITE_CONFIG.termsTitle}</h1>
+            <p>{SITE_CONFIG.termsP1}</p>
+            <p>{SITE_CONFIG.termsP2}</p>
+          </div>
+        </main>
+      );
+    }
+
+    function App() {
+      const initialRoute = parseHashRoute();
+      const [page, setPage] = useState(initialRoute.page);
+      const [activeArticleId, setActiveArticleId] = useState(initialRoute.articleId);
+      const [cookieAccepted, setCookieAccepted] = useState(() => localStorage.getItem('cookie_ok') === '1');
+
+      const activeArticle = useMemo(() => {
+        if (!activeArticleId) return null;
+        return ARTICLES.find((a) => a.id === activeArticleId) || null;
+      }, [activeArticleId]);
+
+      useEffect(() => {
+        const onHash = () => {
+          const next = parseHashRoute();
+          setPage(next.page);
+          setActiveArticleId(next.articleId);
+        };
+        window.addEventListener('hashchange', onHash);
+        return () => window.removeEventListener('hashchange', onHash);
+      }, []);
+
+      const navigateToPage = (targetPage) => {
+        setPage(targetPage);
+        setActiveArticleId(null);
+        window.location.hash = targetPage === 'home' ? '' : `#/${targetPage}`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const openArticle = (article) => {
+        setActiveArticleId(article.id);
+        setPage('article');
+        window.location.hash = `#/guide/${article.id}`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      return (
+        <div className="min-h-screen flex flex-col justify-between">
+          <div>
+            <Header page={page} onNavigate={navigateToPage} />
+            {page === 'home' && <HomeArticlesView onOpenArticle={openArticle} />}
+            {page === 'article' && <ArticleDetailView article={activeArticle} onBack={() => navigateToPage('home')} />}
+            {['about', 'contact', 'privacy', 'terms'].includes(page) && <StaticLegalPage page={page} />}
+          </div>
+
+          {!cookieAccepted && (
+            <div className="fixed bottom-4 inset-x-4 max-w-3xl mx-auto bg-ink text-white p-4 rounded-2xl shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs z-50">
+              <span>{SITE_CONFIG.cookieText}</span>
+              <button
+                type="button"
+                onClick={() => {
+                  localStorage.setItem('cookie_ok', '1');
+                  setCookieAccepted(true);
+                }}
+                className="bg-ochre hover:bg-ochreDark text-white font-bold px-4 py-2 rounded-xl shrink-0"
+              >
+                {SITE_CONFIG.cookieAccept}
+              </button>
+            </div>
+          )}
+
+          <footer className="bg-ink text-white/85 py-8 px-4 mt-12 border-t border-white/10">
+            <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+              <div>{SITE_CONFIG.footerRights}</div>
+              <div className="flex flex-wrap items-center gap-4 font-bold">
+                <button type="button" onClick={() => navigateToPage('about')} className="hover:text-amber-300">{SITE_CONFIG.navAbout}</button>
+                <button type="button" onClick={() => navigateToPage('contact')} className="hover:text-amber-300">{SITE_CONFIG.navContact}</button>
+                <button type="button" onClick={() => navigateToPage('privacy')} className="hover:text-amber-300">{SITE_CONFIG.navPrivacy}</button>
+                <button type="button" onClick={() => navigateToPage('terms')} className="hover:text-amber-300">{SITE_CONFIG.navTerms}</button>
+              </div>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
