@@ -863,33 +863,23 @@
 
 
 
-    
-    <!-- 7. شريط الأزرار الثابت الذي يتنقل معكِ في كامل الصفحة -->
-    <div class="fixed bottom-0 inset-x-0 z-40 flex justify-center pointer-events-none px-2.5 pb-2.5">
-        <div class="w-full max-w-md pointer-events-auto grid grid-cols-2 gap-2">
-            <button
-                type="button"
-                onclick="jumpToOrder()"
-                class="bg-[#10b981] hover:bg-[#059669] text-white font-black text-sm py-3.5 px-3 rounded-xl shadow-xl flex items-center justify-center gap-2 transition active:scale-95"
-            >
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span>إضغط هنا للطلب</span>
-            </button>
 
-            <button
-                type="button"
-                onclick="jumpToAudioReviews()"
-                class="bg-[#dc2626] hover:bg-[#b91c1c] text-white font-black text-sm py-3.5 px-3 rounded-xl shadow-xl flex items-center justify-center gap-2 transition active:scale-95"
-            >
-                <i class="fa-solid fa-microphone"></i>
-                <span>استمع إلى آراء زبنائنا</span>
-            </button>
-        </div>
+
+
+
+<!-- 7. زر الشراء الثابت الذي يتنقل معكِ في كامل الصفحة -->
+<div class="fixed bottom-0 inset-x-0 z-40 flex justify-center pointer-events-none px-2.5 pb-2.5">
+    <div class="w-full max-w-md pointer-events-auto">
+        <button
+            type="button"
+            onclick="jumpToOrder()"
+            class="w-full bg-[#10b981] hover:bg-[#059669] text-white font-black text-base py-3.5 px-4 rounded-xl shadow-xl flex items-center justify-center gap-2 transition active:scale-95"
+        >
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>اضغط هنا للشراء الآن</span>
+        </button>
     </div>
-
-
-
-
+</div>
 
 
 
