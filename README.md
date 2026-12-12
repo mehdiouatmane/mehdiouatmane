@@ -158,6 +158,7 @@ Browse these sites:
 <div><a href="https://mehdiouatmane.github.io/mehdiouatmane/barakachifae3.html">barakachifae3</a></div>
 <div><a href="https://mehdiouatmane.github.io/mehdiouatmane/barakachifae4.html">barakachifae4</a></div>
 <div><a href="https://mehdiouatmane.github.io/mehdiouatmane/barakachifae5.html">barakachifae5</a></div>
+<div><a href="https://mehdiouatmane.github.io/mehdiouatmane/barakachifae6.html">barakachifae6</a></div>
 
 
 
