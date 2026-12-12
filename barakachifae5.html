@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>باقة خيرات المتكاملة | متجر بركة للشفاء</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #eef2f5;
+            color: #0f172a;
+            padding-bottom: 84px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+    <div class="w-full max-w-md bg-white shadow-2xl min-h-screen flex flex-col overflow-x-hidden relative">
+
+        <!-- شريط علوي وهيدر العلامة -->
+        <div class="bg-[#14532d] text-amber-200 text-[11px] py-1.5 px-3 flex items-center justify-between font-bold">
+            <span><i class="fa-solid fa-truck-fast ml-1 text-emerald-400"></i> توصيل مجاني وسريع</span>
+            <span>•</span>
+            <span><i class="fa-solid fa-shield-halved ml-1 text-amber-400"></i> منتجات طبيعية 100%</span>
+        </div>
+
+        <header class="bg-white border-b border-slate-100 px-4 py-2.5 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+            <button type="button" onclick="scrollToId('top-hero')" class="text-slate-800 text-lg">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <a href="#top-hero" class="flex flex-col items-center leading-none">
+                <div class="w-11 h-11 rounded-full border-2 border-amber-500 bg-emerald-50 flex items-center justify-center text-[#14532d] font-black text-xs shadow-2xs">
+                    <div class="text-center leading-tight">
+                        <span class="block text-[11px]">بركة</span>
+                        <span class="block text-[9px] text-amber-700">للشفاء</span>
+                    </div>
+                </div>
+            </a>
+
+            <button type="button" onclick="jumpToOrder()" class="text-slate-800 text-lg relative">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="w-2 h-2 rounded-full bg-emerald-600 absolute top-0 right-0"></span>
+            </button>
+        </header>
+
+        <!-- 1. رأس الصفحة: صورة الباقة الرئيسية -->
+        <section id="top-hero" class="px-4 pt-3 pb-2 bg-white">
+            <div class="relative rounded-3xl overflow-hidden shadow-lg border border-slate-200 bg-slate-900">
+                <span class="absolute top-3 right-3 z-20 bg-red-700 text-white text-xs font-black px-3 py-1 rounded-full shadow">
+                    -68%
+                </span>
+
+                <img
+                    id="hero-main-img"
+                    src="https://images.unsplash.com/photo-1587049352847-8122203f6a38?q=80&w=900&auto=format&fit=crop"
+                    alt="باقة خيرات المتكاملة"
+                    class="w-full h-80 object-cover"
+                />
+
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-4 text-white">
+                    <span class="inline-block w-fit bg-emerald-700/90 text-amber-200 text-[11px] font-black px-3 py-0.5 rounded-full mb-1.5">
+                        باقة خيرات المتكاملة
+                    </span>
+                    <h1 class="text-2xl font-black leading-tight">
+                        باقة خيرات المتكاملة — عرض حصري
+                    </h1>
+                    <p class="text-xs text-amber-200 font-bold mt-1">
+                        299 درهم بدل <span class="line-through text-slate-300">924 درهم</span> • لفترة محدودة
+                    </p>
+                </div>
+
+                <!-- أزرار تقليب الصور -->
+                <button
+                    type="button"
+                    onclick="prevGalleryImage()"
+                    aria-label="الصورة السابقة"
+                    class="absolute top-1/2 -translate-y-1/2 right-2.5 w-9 h-9 rounded-full bg-white/90 text-slate-800 shadow flex items-center justify-center hover:bg-white"
+                >
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <button
+                    type="button"
+                    onclick="nextGalleryImage()"
+                    aria-label="الصورة التالية"
+                    class="absolute top-1/2 -translate-y-1/2 left-2.5 w-9 h-9 rounded-full bg-white/90 text-slate-800 shadow flex items-center justify-center hover:bg-white"
+                >
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+            </div>
+
+            <!-- 2. صور مصغرة للباقة + مكان الفيديو -->
+            <div class="grid grid-cols-4 gap-2 mt-3" id="thumbnails-row"></div>
+
+            <!-- مكان وضع فيديو الباقة -->
+            <div id="bundle-video-box" class="mt-3 rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 text-white shadow-sm"></div>
+
+            <!-- عنوان الباقة تحت الصور والفيديو -->
+            <div class="pt-4 pb-2 border-b border-slate-100">
+                <h2 class="text-xl font-black text-slate-900 leading-snug">
+                    باقة خيرات المتكاملة | عرض حصري لفترة محدودة
+                </h2>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    مجموعة متكاملة من العسل الطبيعي، الخلطات المغذية، والمنتجات المختارة بعناية لتعزيز الحيوية والنشاط اليومي.
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. شرح المنتوج وقوائم التفاصيل -->
+        <section id="bundle-details" class="px-4 py-4 bg-white space-y-2.5">
+            <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                <button
+                    type="button"
+                    onclick="toggleAccordion('acc-desc')"
+                    class="w-full px-4 py-3 bg-slate-50 flex items-center justify-between text-right font-black text-sm text-slate-900"
+                >
+                    <span>وصف الباقة ومحتوياتها</span>
+                    <i id="icon-acc-desc" class="fa-solid fa-chevron-up text-xs text-slate-500"></i>
+                </button>
+                <div id="acc-desc" class="p-4 text-xs text-slate-700 leading-relaxed space-y-3 bg-white">
+                    <p>
+                        تجمع <strong>باقة خيرات المتكاملة</strong> بين أجود المنتجات الطبيعية والخلطات الغنية بالعناصر الغذائية لدعم الطاقة، التركيز، والنشاط اليومي بأسلوب طبيعي متوازن.
+                    </p>
+                    <div class="bg-emerald-50/70 border border-emerald-200/70 rounded-xl p-3 space-y-1.5">
+                        <div class="font-black text-[#14532d]">محتويات الباقة:</div>
+                        <ul class="list-disc pr-4 space-y-1 text-slate-700">
+                            <li>عبوات عسل طبيعي مختارة بعناية</li>
+                            <li>خلطات الطاقة والنشاط والتركيز</li>
+                            <li>بذور، مكسرات، وأعشاب طبيعية 100%</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                <button
+                    type="button"
+                    onclick="toggleAccordion('acc-order-way')"
+                    class="w-full px-4 py-3 bg-slate-50 flex items-center justify-between text-right font-black text-sm text-slate-900"
+                >
+                    <span>طريقة الطلب من موقعنا</span>
+                    <i id="icon-acc-order-way" class="fa-solid fa-chevron-down text-xs text-slate-500"></i>
+                </button>
+                <div id="acc-order-way" class="hidden p-4 text-xs text-slate-700 leading-relaxed bg-white">
+                    اختاري العرض المناسب، املئي الاسم ورقم الهاتف والمدينة في نموذج الطلب، وسنقوم بتأكيد الطلب وإرساله فوراً عبر تيليكرام وواتساب مع الدفع عند الاستلام.
+                </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                <button
+                    type="button"
+                    onclick="toggleAccordion('acc-shipping')"
+                    class="w-full px-4 py-3 bg-slate-50 flex items-center justify-between text-right font-black text-sm text-slate-900"
+                >
+                    <span>طريقة التواصل والتوزيع</span>
+                    <i id="icon-acc-shipping" class="fa-solid fa-chevron-down text-xs text-slate-500"></i>
+                </button>
+                <div id="acc-shipping" class="hidden p-4 text-xs text-slate-700 leading-relaxed bg-white">
+                    نوصل الطلبات إلى مختلف المدن عبر خدمة توزيع منظمة مع التواصل المسبق لتأكيد العنوان وموعد التسليم.
+                </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                <button
+                    type="button"
+                    onclick="toggleAccordion('acc-onssa')"
+                    class="w-full px-4 py-3 bg-slate-50 flex items-center justify-between text-right font-black text-sm text-slate-900"
+                >
+                    <span>شهادة ONSSA ومعايير السلامة</span>
+                    <i id="icon-acc-onssa" class="fa-solid fa-chevron-down text-xs text-slate-500"></i>
+                </button>
+                <div id="acc-onssa" class="hidden p-4 text-xs text-slate-700 leading-relaxed bg-white">
+                    نلتزم بمعايير النظافة والسلامة الغذائية في التعبئة والحفظ لضمان وصول المنتجات بجودة عالية.
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. مكان ملء معلومات الطلب (الثمن + التقييم + عرض خاص بالدقائق + الاستلام) -->
+        <section id="order-section" class="px-4 py-5 bg-white border-t border-slate-100">
+            <div class="text-center mb-3">
+                <h2 class="text-xl font-black text-slate-900">اطلب الباقة الآن واستفد من العرض</h2>
+
+                <div class="flex items-center justify-center gap-2 mt-1.5 text-xs font-bold text-slate-700">
+                    <span class="text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </span>
+                    <span>4.9/5 — ممتاز، أكثر من 5000 تقييم</span>
+                </div>
+
+                <!-- عداد عرض خاص بالدقائق -->
+                <div class="mt-3 bg-red-50 border border-red-200 rounded-2xl px-3.5 py-2 flex items-center justify-between text-xs">
+                    <span class="font-black text-red-700">
+                        <i class="fa-solid fa-clock ml-1"></i> عرض خاص ينتهي خلال:
+                    </span>
+                    <span id="offer-countdown" class="font-black text-sm bg-red-600 text-white px-3 py-0.5 rounded-lg" dir="ltr">
+                        14:59
+                    </span>
+                </div>
+
+                <!-- اختيار باقة العرض -->
+                <div class="grid grid-cols-2 gap-2.5 mt-3 text-right">
+                    <button
+                        type="button"
+                        id="bundle-opt-1"
+                        onclick="selectBundleOption(1)"
+                        class="border-2 border-[#16a34a] bg-emerald-50/70 rounded-2xl p-2.5 transition"
+                    >
+                        <div class="text-[11px] font-black text-[#16a34a]">باقة خيرات المتكاملة</div>
+                        <div class="text-base font-black text-slate-900">299 درهم</div>
+                    </button>
+                    <button
+                        type="button"
+                        id="bundle-opt-2"
+                        onclick="selectBundleOption(2)"
+                        class="border-2 border-slate-200 bg-white rounded-2xl p-2.5 transition"
+                    >
+                        <div class="text-[11px] font-black text-amber-600">باقتان عائليتان</div>
+                        <div class="text-base font-black text-slate-900">549 درهم</div>
+                    </button>
+                </div>
+
+                <!-- كبسولة الثمن -->
+                <div class="mt-3 inline-flex items-center justify-center bg-[#16a34a] text-white px-7 py-2 rounded-full shadow gap-2">
+                    <span id="bundle-price-num" class="text-2xl font-black">299</span>
+                    <span class="text-xs font-bold bg-white/20 px-2.5 py-0.5 rounded-full">درهم</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 my-4">
+                <div class="h-[2px] flex-1 bg-emerald-200"></div>
+                <span class="text-base font-black text-slate-900">معلومات الطلب</span>
+                <div class="h-[2px] flex-1 bg-emerald-200"></div>
+            </div>
+
+            <form id="bundle-order-form" onsubmit="submitBundleOrder(event)" class="space-y-3">
+                <div class="flex items-center border-2 border-slate-200 focus-within:border-[#16a34a] rounded-2xl bg-white px-3 py-2.5 transition">
+                    <input
+                        id="order-name"
+                        type="text"
+                        required
+                        placeholder="أدخل اسمك الكامل"
+                        class="w-full text-sm font-bold text-slate-800 outline-none bg-transparent pl-2"
+                    />
+                    <span class="w-9 h-9 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0">
+                        <i class="fa-regular fa-user"></i>
+                    </span>
+                </div>
+
+                <div class="flex items-center border-2 border-slate-200 focus-within:border-[#16a34a] rounded-2xl bg-white px-3 py-2.5 transition">
+                    <input
+                        id="order-phone"
+                        type="tel"
+                        required
+                        dir="ltr"
+                        placeholder="06XXXXXXXX"
+                        class="w-full text-sm font-bold text-slate-800 outline-none bg-transparent text-right px-2"
+                    />
+                    <div class="flex items-center gap-1.5 border-r border-slate-200 pr-2.5 ml-2 shrink-0" dir="ltr">
+                        <span class="text-base">🇲🇦</span>
+                        <span class="text-xs font-black text-slate-700">+212</span>
+                    </div>
+                    <span class="w-9 h-9 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-phone"></i>
+                    </span>
+                </div>
+
+                <div class="flex items-center border-2 border-slate-200 focus-within:border-[#16a34a] rounded-2xl bg-white px-3 py-2.5 transition">
+                    <input
+                        id="order-city"
+                        type="text"
+                        required
+                        list="cities-list"
+                        placeholder="اختر أو اكتب مدينتك ومكان الاستلام"
+                        class="w-full text-sm font-bold text-slate-800 outline-none bg-transparent pl-2"
+                    />
+                    <datalist id="cities-list">
+                        <option value="الدار البيضاء"></option>
+                        <option value="الرباط"></option>
+                        <option value="مراكش"></option>
+                        <option value="فاس"></option>
+                        <option value="طنجة"></option>
+                        <option value="أكادير"></option>
+                        <option value="مكناس"></option>
+                        <option value="وجدة"></option>
+                        <option value="القنيطرة"></option>
+                    </datalist>
+                    <span class="w-9 h-9 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </span>
+                </div>
+
+                <div class="bg-slate-100 rounded-2xl px-4 py-3 flex items-center justify-between">
+                    <span id="order-summary-dh" class="text-lg font-black text-[#16a34a]" dir="ltr">DH 299</span>
+                    <span class="bg-emerald-100 text-[#15803d] text-xs font-black px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                        <i class="fa-solid fa-truck"></i>
+                        <span>توصيل مجاني</span>
+                    </span>
+                </div>
+
+                <button
+                    id="submit-bundle-btn"
+                    type="submit"
+                    class="w-full bg-[#0f172a] hover:bg-slate-800 text-amber-400 font-black text-xl py-4 rounded-2xl shadow-lg transition active:scale-95 flex items-center justify-center gap-2"
+                >
+                    <span>اطلب الآن</span>
+                </button>
+
+                <p class="text-center text-xs text-slate-500 font-semibold leading-relaxed">
+                    نتصل بك قبل الشحن لتأكيد الطلب. الدفع عند الاستلام.
+                </p>
+            </form>
+
+            <div id="bundle-success-box" class="hidden mt-4 bg-emerald-50 border-2 border-[#16a34a] rounded-2xl p-4 text-center space-y-3">
+                <div class="w-12 h-12 rounded-full bg-[#16a34a] text-white flex items-center justify-center text-xl mx-auto">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="text-lg font-black text-slate-900">تم استلام طلبك بنجاح!</h3>
+                <p id="bundle-success-text" class="text-xs text-slate-700 leading-relaxed"></p>
+                <div id="bundle-tg-status" class="text-[11px] font-bold bg-white border border-emerald-200 text-emerald-800 py-1.5 px-3 rounded-xl"></div>
+                <a
+                    id="bundle-wa-btn"
+                    href="#"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="w-full bg-[#16a34a] hover:bg-emerald-700 text-white py-3 rounded-xl font-black text-sm flex items-center justify-center gap-2"
+                >
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>إرسال وتأكيد الطلب على واتساب</span>
+                </a>
+            </div>
+
+            <!-- شارات الضمان الأربعة -->
+            <div class="grid grid-cols-4 gap-2 text-center mt-5">
+                <div class="border border-emerald-200 bg-emerald-50/40 rounded-2xl p-2 flex flex-col items-center justify-center">
+                    <i class="fa-solid fa-truck-fast text-[#16a34a] text-xl mb-1"></i>
+                    <span class="text-[10px] font-black text-slate-800 leading-tight">توصيل مجاني سريع</span>
+                </div>
+                <div class="border border-emerald-200 bg-emerald-50/40 rounded-2xl p-2 flex flex-col items-center justify-center">
+                    <i class="fa-solid fa-hand-holding-dollar text-[#16a34a] text-xl mb-1"></i>
+                    <span class="text-[10px] font-black text-slate-800 leading-tight">الدفع عند الاستلام</span>
+                </div>
+                <div class="border border-emerald-200 bg-emerald-50/40 rounded-2xl p-2 flex flex-col items-center justify-center">
+                    <i class="fa-solid fa-award text-[#16a34a] text-xl mb-1"></i>
+                    <span class="text-[10px] font-black text-slate-800 leading-tight">الضمان على الجودة</span>
+                </div>
+                <div class="border border-emerald-200 bg-emerald-50/40 rounded-2xl p-2 flex flex-col items-center justify-center">
+                    <i class="fa-solid fa-rotate-left text-[#16a34a] text-xl mb-1"></i>
+                    <span class="text-[10px] font-black text-slate-800 leading-tight">ضمان استبدال أو إرجاع</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم نقاء يليق بثقتكم وفريق العمل -->
+        <section class="px-4 py-6 bg-white border-t border-slate-100 text-center space-y-4">
+            <div>
+                <h2 class="text-2xl font-black text-slate-900">
+                    💎 نقاء يليق بثقتكم 💎
+                </h2>
+                <p class="text-xs text-slate-600 mt-1">
+                    متجر بركة للشفاء — جودة طبيعية أصيلة
+                </p>
+            </div>
+
+            <div class="w-56 h-56 mx-auto rounded-full overflow-hidden border-4 border-emerald-100 shadow-md">
+                <img
+                    src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?q=80&w=800&auto=format&fit=crop"
+                    alt="فريق الإنتاج والعناية بالمنتجات"
+                    class="w-full h-full object-cover"
+                />
+            </div>
+
+            <div class="space-y-1.5">
+                <h3 class="text-lg font-black text-slate-900">🔵 فريق العمل 🔵</h3>
+                <p class="text-xs text-slate-600 leading-relaxed max-w-sm mx-auto">
+                    يعمل فريقنا بشغف واحترافية على اختيار وتجهيز المنتجات الطبيعية بعناية فائقة لتصل إليكِ بأفضل جودة ممكنة.
+                </p>
+            </div>
+        </section>
+
+        <!-- 5. في آخر الصفحة: تعليقات وتقييمات الزبناء + التجارب الصوتية -->
+        <section id="reviews-section" class="px-4 py-6 bg-slate-50 border-t border-slate-200 space-y-4">
+            <div class="text-center">
+                <h2 class="text-xl font-black text-slate-900">شهادات وتجارب زبنائنا</h2>
+                <p class="text-xs text-slate-500 mt-0.5">تجارب حقيقية شاركها معنا زبناؤنا الكرام</p>
+            </div>
+
+            <!-- تعليقات وتقييمات نصية -->
+            <div class="space-y-2.5">
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-2xs">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-black text-slate-900">ياسين . م — الدار البيضاء</span>
+                        <span class="text-amber-400 text-[11px]">★★★★★</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        باقة متكاملة وواضحة المكونات، وصلتني في الوقت والدفع عند الاستلام بكل سهولة.
+                    </p>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-2xs">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-black text-slate-900">سلمى . ب — الرباط</span>
+                        <span class="text-amber-400 text-[11px]">★★★★★</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        جودة رائعة وتغليف محكم، أنصح بها لمن يبحث عن منتجات طبيعية متكاملة.
+                    </p>
+                </div>
+            </div>
+
+            <!-- تجارب صوتية -->
+            <div id="audio-reviews-box" class="space-y-2.5 pt-1">
+                <div class="text-xs font-black text-slate-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-microphone text-red-600"></i>
+                    <span>استمع إلى تجارب زبنائنا</span>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <button
+                        type="button"
+                        onclick="toggleAudioDemo(1, this)"
+                        class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0"
+                    >
+                        <i class="fa-solid fa-play text-xs"></i>
+                    </button>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-xs font-black text-slate-900">تجربة صوتية من أحد زبنائنا</div>
+                        <div class="h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden">
+                            <div id="audio-bar-1" class="h-full bg-emerald-600 w-0 transition-all duration-300"></div>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full shrink-0">
+                        0:42
+                    </span>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <button
+                        type="button"
+                        onclick="toggleAudioDemo(2, this)"
+                        class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0"
+                    >
+                        <i class="fa-solid fa-play text-xs"></i>
+                    </button>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-xs font-black text-slate-900">تجربة صوتية من أحد زبنائنا</div>
+                        <div class="h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden">
+                            <div id="audio-bar-2" class="h-full bg-emerald-600 w-0 transition-all duration-300"></div>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full shrink-0">
+                        0:35
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. في الأسفل: معلومات وحقوق الموقع -->
+        <footer class="bg-[#5f6b61] text-white px-5 py-8 text-center space-y-5">
+            <div class="space-y-2 text-xs">
+                <div class="font-black text-sm text-white">للطلب</div>
+                <p class="text-white/90 leading-relaxed">
+                    أسهل طريقة لإجراء الطلب هي مباشرة عبر موقعنا الإلكتروني، أو عبر واتساب:
+                </p>
+                <div class="font-black text-sm underline pt-1" dir="ltr">
+                    <a id="footer-wa-link" href="#" target="_blank" rel="noreferrer">+212 600 000 000</a>
+                </div>
+            </div>
+
+            <div class="space-y-1.5 text-xs border-t border-white/15 pt-4">
+                <div class="font-black text-sm text-white mb-2">روابط مفيدة</div>
+                <ul class="space-y-1.5 text-white/90">
+                    <li><button type="button" onclick="scrollToId('bundle-details')" class="hover:underline">وصف الباقة</button></li>
+                    <li><button type="button" onclick="scrollToId('order-section')" class="hover:underline">طريقة الطلب من موقعنا</button></li>
+                    <li><button type="button" onclick="scrollToId('reviews-section')" class="hover:underline">شهادات الزبناء</button></li>
+                    <li><button type="button" onclick="scrollToId('top-hero')" class="hover:underline">سياسة الخصوصية والشحن</button></li>
+                </ul>
+            </div>
+
+            <div class="space-y-2 text-xs border-t border-white/15 pt-4">
+                <div class="font-black text-sm">تابعنا</div>
+                <div class="flex items-center justify-center gap-4 text-lg">
+                    <a href="#top-hero" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#top-hero" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#top-hero" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#top-hero" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="text-[11px] text-white/80 border-t border-white/15 pt-4">
+                © <span id="footer-year"></span> متجر بركة للشفاء — جميع الحقوق محفوظة.
+            </div>
+        </footer>
+    </div>
+
+    <!-- 7. شريط الأزرار الثابت الذي يتنقل معكِ في كامل الصفحة -->
+    <div class="fixed bottom-0 inset-x-0 z-40 flex justify-center pointer-events-none px-2.5 pb-2.5">
+        <div class="w-full max-w-md pointer-events-auto grid grid-cols-2 gap-2">
+            <button
+                type="button"
+                onclick="jumpToOrder()"
+                class="bg-[#10b981] hover:bg-[#059669] text-white font-black text-sm py-3.5 px-3 rounded-xl shadow-xl flex items-center justify-center gap-2 transition active:scale-95"
+            >
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>إضغط هنا للطلب</span>
+            </button>
+
+            <button
+                type="button"
+                onclick="jumpToAudioReviews()"
+                class="bg-[#dc2626] hover:bg-[#b91c1c] text-white font-black text-sm py-3.5 px-3 rounded-xl shadow-xl flex items-center justify-center gap-2 transition active:scale-95"
+            >
+                <i class="fa-solid fa-microphone"></i>
+                <span>استمع إلى آراء زبنائنا</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // إعدادات الباقة والواتساب وتيليكرام والفيديو
+        // ==========================================
+        const BUNDLE_CONFIG = {
+            brandName: "متجر بركة للشفاء",
+            productTitle: "باقة خيرات المتكاملة",
+            whatsappNumber: "212600000000", // ضعي رقم الواتساب بدون + مثال: 212612345678
+            telegramToken: "8214351097:AAHTIhbdDp0KYDGNS36Dota83XGkvCbbb2A",
+            telegramChatId: "1335982188",
+            // ضعي هنا رابط فيديو مباشر mp4 أو رابط YouTube embed إن توفر، أو اتركيه فارغاً لعرض بطاقة الفيديو
+            videoUrl: "",
+            gallery: [
+                "https://images.unsplash.com/photo-1587049352847-8122203f6a38?q=80&w=900&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=900&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?q=80&w=900&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1579722820308-d74e571900a9?q=80&w=900&auto=format&fit=crop"
+            ],
+            offers: {
+                1: { label: "باقة خيرات المتكاملة", price: 299 },
+                2: { label: "باقتان عائليتان", price: 549 }
+            }
+        };
+
+        let galleryIndex = 0;
+        let currentBundleOffer = 1;
+        let audioInterval = null;
+
+        function renderGallery() {
+            document.getElementById("hero-main-img").src = BUNDLE_CONFIG.gallery[galleryIndex];
+            const row = document.getElementById("thumbnails-row");
+            row.innerHTML = BUNDLE_CONFIG.gallery.map((src, idx) => {
+                const active = idx === galleryIndex;
+                return `<button
+                    type="button"
+                    onclick="setGalleryIndex(${idx})"
+                    class="h-16 rounded-xl overflow-hidden transition ${
+                        active ? "border-2 border-[#16a34a] shadow-xs" : "border border-slate-200 opacity-80 hover:opacity-100"
+                    }"
+                >
+                    <img src="${src}" alt="صورة الباقة ${idx + 1}" class="w-full h-full object-cover" />
+                </button>`;
+            }).join("");
+        }
+
+        function setGalleryIndex(idx) {
+            galleryIndex = idx;
+            renderGallery();
+        }
+
+        function nextGalleryImage() {
+            galleryIndex = (galleryIndex + 1) % BUNDLE_CONFIG.gallery.length;
+            renderGallery();
+        }
+
+        function prevGalleryImage() {
+            galleryIndex = (galleryIndex - 1 + BUNDLE_CONFIG.gallery.length) % BUNDLE_CONFIG.gallery.length;
+            renderGallery();
+        }
+
+        function renderVideoBox() {
+            const box = document.getElementById("bundle-video-box");
+            if (BUNDLE_CONFIG.videoUrl && BUNDLE_CONFIG.videoUrl.trim() !== "") {
+                const url = BUNDLE_CONFIG.videoUrl.trim();
+                if (url.includes("youtube.com/embed") || url.includes("player.vimeo.com")) {
+                    box.innerHTML = `<iframe src="${url}" class="w-full h-52" allowfullscreen loading="lazy"></iframe>`;
+                } else {
+                    box.innerHTML = `<video controls playsinline preload="metadata" src="${url}" class="w-full h-52 object-cover bg-black"></video>`;
+                }
+            } else {
+                box.innerHTML = `<div class="p-4 flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-600/20 border border-emerald-400/50 text-emerald-400 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-clapperboard"></i>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs font-black text-amber-300">مكان مخصص لفيديو الباقة المتكاملة</div>
+                        <p class="text-[11px] text-slate-300 mt-0.5">
+                            أضيفي رابط الفيديو في <span class="text-emerald-300 font-bold">videoUrl</span> ليظهر مشغّل الفيديو هنا مباشرة.
+                        </p>
+                    </div>
+                </div>`;
+            }
+        }
+
+        function toggleAccordion(panelId) {
+            const panel = document.getElementById(panelId);
+            const icon = document.getElementById("icon-" + panelId);
+            const isHidden = panel.classList.contains("hidden");
+
+            if (isHidden) {
+                panel.classList.remove("hidden");
+                if (icon) {
+                    icon.classList.remove("fa-chevron-down");
+                    icon.classList.add("fa-chevron-up");
+                }
+            } else {
+                panel.classList.add("hidden");
+                if (icon) {
+                    icon.classList.remove("fa-chevron-up");
+                    icon.classList.add("fa-chevron-down");
+                }
+            }
+        }
+
+        function selectBundleOption(id) {
+            currentBundleOffer = id;
+            const offer = BUNDLE_CONFIG.offers[id];
+            const b1 = document.getElementById("bundle-opt-1");
+            const b2 = document.getElementById("bundle-opt-2");
+
+            if (id === 1) {
+                b1.className = "border-2 border-[#16a34a] bg-emerald-50/70 rounded-2xl p-2.5 transition";
+                b2.className = "border-2 border-slate-200 bg-white rounded-2xl p-2.5 transition";
+            } else {
+                b2.className = "border-2 border-[#16a34a] bg-emerald-50/70 rounded-2xl p-2.5 transition";
+                b1.className = "border-2 border-slate-200 bg-white rounded-2xl p-2.5 transition";
+            }
+
+            document.getElementById("bundle-price-num").textContent = offer.price;
+            document.getElementById("order-summary-dh").textContent = "DH " + offer.price;
+        }
+
+        function scrollToId(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function jumpToOrder() {
+            const sec = document.getElementById("order-section");
+            if (sec) {
+                sec.scrollIntoView({ behavior: "smooth" });
+                setTimeout(() => {
+                    const inp = document.getElementById("order-name");
+                    if (inp) inp.focus();
+                }, 400);
+            }
+        }
+
+        function jumpToAudioReviews() {
+            const box = document.getElementById("audio-reviews-box");
+            if (box) box.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function toggleAudioDemo(id, btnEl) {
+            clearInterval(audioInterval);
+            document.querySelectorAll("#audio-reviews-box button i").forEach((ic) => {
+                ic.classList.remove("fa-pause");
+                ic.classList.add("fa-play");
+            });
+
+            const bar = document.getElementById("audio-bar-" + id);
+            const icon = btnEl.querySelector("i");
+            let width = 10;
+            icon.classList.remove("fa-play");
+            icon.classList.add("fa-pause");
+
+            audioInterval = setInterval(() => {
+                width += 5;
+                if (bar) bar.style.width = Math.min(100, width) + "%";
+                if (width >= 100) {
+                    clearInterval(audioInterval);
+                    icon.classList.remove("fa-pause");
+                    icon.classList.add("fa-play");
+                    setTimeout(() => {
+                        if (bar) bar.style.width = "0%";
+                    }, 500);
+                }
+            }, 350);
+        }
+
+        function buildWhatsAppUrl(text) {
+            const clean = BUNDLE_CONFIG.whatsappNumber.replace(/\D/g, "");
+            return "https://wa.me/" + clean + "?text=" + encodeURIComponent(text);
+        }
+
+        async function submitBundleOrder(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("order-name").value.trim();
+            const phone = document.getElementById("order-phone").value.trim();
+            const city = document.getElementById("order-city").value.trim();
+            const offer = BUNDLE_CONFIG.offers[currentBundleOffer];
+
+            const btn = document.getElementById("submit-bundle-btn");
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>جاري إرسال طلبك...</span>';
+
+            const message =
+                "🌿 *طلب جديد — " + BUNDLE_CONFIG.brandName + "*\n" +
+                "━━━━━━━━━━━━━━━━━━\n" +
+                "🎁 *الباقة:* " + offer.label + "\n" +
+                "💰 *الثمن:* " + offer.price + " درهم (توصيل مجاني)\n" +
+                "━━━━━━━━━━━━━━━━━━\n" +
+                "👤 *الاسم الكامل:* " + name + "\n" +
+                "📱 *الهاتف:* +212 " + phone + "\n" +
+                "📍 *المدينة/مكان الاستلام:* " + city + "\n" +
+                "💵 *الدفع:* عند الاستلام\n" +
+                "━━━━━━━━━━━━━━━━━━";
+
+            const waUrl = buildWhatsAppUrl(message);
+            let tgStatus = "تم إرسال الطلب إلى بوت تيليجرام بنجاح ✅";
+
+            try {
+                const res = await fetch(
+                    "https://api.telegram.org/bot" + BUNDLE_CONFIG.telegramToken + "/sendMessage",
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            chat_id: BUNDLE_CONFIG.telegramChatId,
+                            text: message,
+                            parse_mode: "Markdown"
+                        })
+                    }
+                );
+                const data = await res.json();
+                if (!res.ok || !data.ok) {
+                    tgStatus = "تم تجهيز الطلب (اضغطي زر واتساب أدناه لإرساله)";
+                }
+            } catch {
+                tgStatus = "تم تجهيز الطلب (اضغطي زر واتساب أدناه لإرساله)";
+            }
+
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+
+            document.getElementById("bundle-order-form").classList.add("hidden");
+            document.getElementById("bundle-success-box").classList.remove("hidden");
+            document.getElementById("bundle-success-text").innerHTML =
+                "شكراً لكِ <strong>" + name + "</strong>، تم تسجيل طلب <strong>" + offer.label + "</strong> بمبلغ <strong>" + offer.price + " درهم</strong> للاستلام في <strong>" + city + "</strong>.";
+            document.getElementById("bundle-tg-status").textContent = tgStatus;
+            document.getElementById("bundle-wa-btn").href = waUrl;
+        }
+
+        // عداد تنازلي بالدقائق
+        let remSeconds = 15 * 60;
+        setInterval(() => {
+            if (remSeconds > 0) remSeconds--;
+            const m = String(Math.floor(remSeconds / 60)).padStart(2, "0");
+            const s = String(remSeconds % 60).padStart(2, "0");
+            const el = document.getElementById("offer-countdown");
+            if (el) el.textContent = m + ":" + s;
+        }, 1000);
+
+        document.getElementById("footer-year").textContent = new Date().getFullYear();
+        document.getElementById("footer-wa-link").href = buildWhatsAppUrl("السلام عليكم، أود الاستفسار عن باقة خيرات المتكاملة.");
+        document.getElementById("footer-wa-link").textContent = "+" + BUNDLE_CONFIG.whatsappNumber;
+
+        renderGallery();
+        renderVideoBox();
+    </script>
+</body>
+</html>
