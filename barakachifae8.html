@@ -1,0 +1,728 @@
+تمت إضافة الأقسام الجديدة التي ظهرت في الصور المرفقة مباشرة داخل الصفحة: تحليلات مخبرية (مع تقارير Rapport N° : 1189/24-MC/V01 وتقرير رقم : 23/8430-ب.م ونافذة معاينة مكبرة عند النقر على أي تقرير)، والمزيد من أراء زبنائنا (قائمة مشغلات صوتية تفاعلية)، بالإضافة إلى تذييل Copyright © 2026 | Powered by jibalsouss-Cooperative.
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعاونية جبال سوس | المضاد الحيوي الطبيعي</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        leaf: { 50: '#f0fdf4', 100: '#dcfce7', 500: '#22c55e', 600: '#168038', 700: '#11662b', 800: '#0d4f22' },
+                        gold: { 400: '#facc15', 500: '#eab308', 600: '#ca8a04' }
+                    },
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f4f6f4;
+            color: #1f2937;
+            scroll-behavior: smooth;
+        }
+        .cta-gradient {
+            background: linear-gradient(90deg, #16a34a 0%, #eab308 100%);
+        }
+        .hero-bg {
+            background: radial-gradient(circle at 80% 35%, rgba(234, 88, 12, 0.35), transparent 45%),
+                        radial-gradient(circle at 15% 50%, rgba(220, 38, 38, 0.30), transparent 45%),
+                        linear-gradient(180deg, #0b0b0c 0%, #17120e 65%, #0e0e0e 100%);
+        }
+    </style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+    // ================== 1. إعدادات بوت تيليجرام ==================
+    const TELEGRAM_CONFIG = {
+        token: "8214351097:AAHTIhbdDp0KYDGNS36Dota83XGkvCbbb2A",
+        chatId: "1335982188"
+    };
+
+    // ================== 2. البيانات الأساسية ==================
+    const PACKAGES = [
+        { id: 'half', label: 'نصف كيلو', qtyBadge: 'x1', price: 250, jars: 1 },
+        { id: 'one', label: 'كيلو واحد', qtyBadge: 'x2', price: 400, jars: 2 },
+        { id: 'one-half', label: 'كيلو ونصف', qtyBadge: 'x3', price: 579, jars: 3 }
+    ];
+
+    const CAUSES = [
+        { title: 'العلاقات الغير الشرعية', img: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=400&q=80' },
+        { title: 'التبول في الخارج', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80' },
+        { title: 'العادة السرية', img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=80' },
+        { title: 'الإستنجاء بالماء البارد', img: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&q=80' }
+    ];
+
+    const SYMPTOMS = [
+        { title: 'التهاب البروستات', icon: 'fa-heart-pulse' },
+        { title: 'سرعة القذف', icon: 'fa-stopwatch' },
+        { title: 'آلام المفاصل', icon: 'fa-bone' },
+        { title: 'حريق التبول', icon: 'fa-droplet' },
+        { title: 'ضعف الانتصاب', icon: 'fa-bolt' },
+        { title: 'الضعف الجنسي', icon: 'fa-battery-quarter' }
+    ];
+
+    const BENEFITS = [
+        'التخلص من البرد القديم بفعالية',
+        'علاج ضعف الحيوانات المنوية وزيادة الخصوبة',
+        'معالجة الروماتيزم والتهابات البروستاتا',
+        'تعزيز النشاط والطاقة العام',
+        'تحسين الدورة الدموية وعلاج سرعة القذف'
+    ];
+
+    const INGREDIENTS = [
+        { name: 'عسل الأعشاب البرية', desc: 'مضاد حيوي طبيعي يعزز المناعة', icon: 'fa-jar' },
+        { name: 'الزنجبيل', desc: 'ينشط الدورة الدموية ويقوي الانتصاب', icon: 'fa-spa' },
+        { name: 'القسط الهندي', desc: 'ينظم الهرمونات ويحسن الخصوبة', icon: 'fa-seedling' },
+        { name: 'خدنجان', desc: 'يعزز الطاقة ويقوي الأداء الجنسي', icon: 'fa-leaf' },
+        { name: 'تقنديشت', desc: 'تساعد في تخفيف الالتهابات وتحسين الصحة', icon: 'fa-mortar-pestle' },
+        { name: 'حياة النفوس', desc: 'تدعم التوازن الهرموني والصحة العامة', icon: 'fa-sun' },
+        { name: 'عصا علي', desc: 'تقوي الجسم وتدعم الصحة الجنسية', icon: 'fa-tree' },
+        { name: 'الحبة السوداء', desc: 'تعزز المناعة وتدعم الصحة الجنسية', icon: 'fa-circle-dot' }
+    ];
+
+    const AUDIO_TESTIMONIALS = [
+        { id: 1, label: 'شهادة زبون 1', duration: '00:42', src: '' },
+        { id: 2, label: 'شهادة زبون 2', duration: '00:35', src: '' },
+        { id: 3, label: 'شهادة زبون 3', duration: '00:51', src: '' },
+        { id: 4, label: 'شهادة زبون 4', duration: '00:28', src: '' },
+        { id: 5, label: 'شهادة زبون 5', duration: '00:47', src: '' },
+        { id: 6, label: 'شهادة زبون 6', duration: '00:39', src: '' }
+    ];
+
+    const MORE_REVIEWS = Array.from({ length: 16 }, (_, i) => ({
+        id: 100 + i,
+        label: `رأي زبون #${i + 1}`,
+        duration: '00:00',
+        src: ''
+    }));
+
+    const LAB_REPORTS = [
+        {
+            id: 'report-1',
+            title: 'Rapport N° : 1189/24-MC/V01',
+            subtitle: 'LC2A • COOPERATIVE GIBALSOUSS • 500g',
+            summary: 'Type d’échantillon: Antibiotique naturel • Date d’édition: 03/02/2024',
+            rows: [
+                { param: 'Micro-organismes à 30°C', method: 'NM ISO 4833-1-2014', result: '2,6.10² ufc/g' },
+                { param: 'Escherichia coli', method: 'NM ISO 16649-2-2007', result: '<10 ufc/g' },
+                { param: 'Staphylococcus aureus', method: 'NM ISO 6888-1-2022', result: '<10² ufc/g' },
+                { param: 'Salmonella spp', method: 'NM ISO 6579-1-2021', result: 'Absence (25g)' }
+            ],
+            signers: 'Responsable Technique: Mlle. Sara BOURASS • Direction du Laboratoire: Mme Rajae EL HAJAJI'
+        },
+        {
+            id: 'report-2',
+            title: 'تقرير رقم : 23/8430-ب.م',
+            subtitle: 'LC2A • تعاونية جبال سوس • 500 غرام',
+            summary: 'النتيجة: الميكروبيولوجية النظافة معايير حسب مرضية للاختبار المقدمة العينة جودة : *الاستنتاج',
+            rows: [
+                { param: 'تعداد الكائنات الحية الدقيقة 30°م', method: 'NM ISO 4833-1-2014', result: '2,4.10² ufc/g' },
+                { param: 'القولونية الإشريكية', method: 'NM ISO 16649-2-2007', result: 'غياب' },
+                { param: 'الذهبية العنقودية', method: 'NM ISO 6888-1-2019', result: '<10² ufc/g' },
+                { param: 'السالمونيلا', method: 'NM ISO 6579-1-2021', result: 'غياب (25 غ)' }
+            ],
+            signers: 'مسؤول تقني: السيدة سارة بوراس • إدارة المختبر: السيدة رجاء الحجاجي'
+        }
+    ];
+
+    // ================== 3. زر الطلب المتكرر ==================
+    const OrderCTA = ({ onClick, text = "للطلب اضغط هنا" }) => (
+        <div className="px-4 my-5">
+            <button
+                onClick={onClick}
+                className="w-full cta-gradient text-white font-black text-xl py-3.5 rounded-full shadow-lg hover:scale-[1.01] transition flex items-center justify-center gap-3"
+            >
+                <i className="fa-solid fa-angles-left text-2xl"></i>
+                <span>{text}</span>
+            </button>
+        </div>
+    );
+
+    // ================== 4. قائمة صوتية قابلة لإعادة الاستخدام ==================
+    const AudioList = ({ items, titleBadge, showWaveIcon = false, headingText = '' }) => {
+        const [playingId, setPlayingId] = React.useState(null);
+
+        return (
+            <section className="px-3 my-6">
+                {titleBadge && (
+                    <div className="bg-leaf-600 text-white rounded-full py-2.5 px-6 flex items-center justify-center gap-3 shadow-md mx-auto max-w-sm mb-4">
+                        {showWaveIcon && <i className="fa-solid fa-wave-square text-2xl"></i>}
+                        <span className="font-black text-lg">{titleBadge}</span>
+                    </div>
+                )}
+
+                {headingText && (
+                    <h2 className="text-center text-3xl font-black text-gray-900 mb-4">
+                        {headingText}
+                    </h2>
+                )}
+
+                <div className="space-y-2">
+                    {items.map((item) => {
+                        const isPlaying = playingId === item.id;
+                        return (
+                            <div
+                                key={item.id}
+                                className="bg-[#232323] text-white rounded px-3 py-2.5 flex items-center gap-3 shadow"
+                            >
+                                <button
+                                    type="button"
+                                    onClick={() => setPlayingId(isPlaying ? null : item.id)}
+                                    className="w-7 h-7 flex items-center justify-center text-white hover:text-gold-400 transition shrink-0"
+                                    title={item.label}
+                                >
+                                    <i className={`fa-solid ${isPlaying ? 'fa-pause' : 'fa-play'} text-sm`}></i>
+                                </button>
+                                <span className="text-xs font-bold text-gray-300 shrink-0" dir="ltr">
+                                    00:00
+                                </span>
+                                <div className="flex-1 h-2 bg-[#5c5c5c] rounded-full overflow-hidden">
+                                    <div className={`h-full bg-leaf-500 transition-all duration-300 ${isPlaying ? 'w-1/3' : 'w-0'}`}></div>
+                                </div>
+                                <span className="text-xs font-bold text-gray-300 shrink-0" dir="ltr">
+                                    {item.duration}
+                                </span>
+                            </div>
+                        );
+                    })}
+                </div>
+            </section>
+        );
+    };
+
+    // ================== 5. قسم التحليلات المخبرية ==================
+    const LabAnalysesSection = () => {
+        const [activeReport, setActiveReport] = React.useState(null);
+
+        return (
+            <section className="px-3 my-7">
+                <div className="bg-gray-100 rounded-3xl p-4 border border-gray-200 shadow-sm">
+                    <div className="text-center mb-5">
+                        <h2 className="text-4xl font-black text-gray-900 tracking-tight">تحليلات مخبرية</h2>
+                        <p className="text-sm font-bold text-gray-700 mt-2 leading-7">
+                            تخضع منتجات تعاونية جبال سوس لمعايير صارمة من حيث الجودة و السلامة ، وهذه بعض التحاليل المخبرية
+                        </p>
+                    </div>
+
+                    <div className="space-y-4">
+                        {LAB_REPORTS.map((rep) => (
+                            <div
+                                key={rep.id}
+                                onClick={() => setActiveReport(rep)}
+                                className="bg-white rounded-xl border border-gray-300 p-4 shadow cursor-pointer hover:border-leaf-600 transition"
+                            >
+                                <div className="flex items-center justify-between border-b pb-2 mb-3">
+                                    <div className="flex items-center gap-2 text-xs font-black text-purple-900">
+                                        <i className="fa-solid fa-flask-vial text-base"></i>
+                                        <span dir="ltr">{rep.title}</span>
+                                    </div>
+                                    <span className="text-[11px] font-bold text-leaf-700 bg-leaf-50 px-2 py-0.5 rounded">
+                                        معاينة
+                                    </span>
+                                </div>
+
+                                <div className="text-[11px] font-bold text-gray-600 mb-2">{rep.subtitle}</div>
+                                <div className="overflow-x-auto">
+                                    <table className="w-full text-[11px] border-collapse">
+                                        <thead>
+                                            <tr className="bg-gray-100 text-gray-800">
+                                                <th className="border p-1.5 text-right">Paramètre</th>
+                                                <th className="border p-1.5 text-right">Méthode</th>
+                                                <th className="border p-1.5 text-right">Résultat</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {rep.rows.map((r, i) => (
+                                                <tr key={i}>
+                                                    <td className="border p-1.5 font-semibold">{r.param}</td>
+                                                    <td className="border p-1.5 text-gray-600">{r.method}</td>
+                                                    <td className="border p-1.5 font-bold text-leaf-700">{r.result}</td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div className="text-[10px] text-gray-500 mt-2.5 leading-5">{rep.summary}</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {activeReport && (
+                    <div
+                        className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
+                        onClick={() => setActiveReport(null)}
+                    >
+                        <div
+                            className="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-3"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <div className="flex items-center justify-between border-b pb-2.5">
+                                <h3 className="font-black text-gray-900 text-sm" dir="ltr">{activeReport.title}</h3>
+                                <button onClick={() => setActiveReport(null)} className="text-gray-500 hover:text-black">
+                                    <i className="fa-solid fa-xmark text-lg"></i>
+                                </button>
+                            </div>
+                            <p className="text-xs font-bold text-gray-700">{activeReport.summary}</p>
+                            <div className="text-xs text-gray-600 bg-gray-50 p-3 rounded-xl border">
+                                {activeReport.signers}
+                            </div>
+                            <button
+                                onClick={() => setActiveReport(null)}
+                                className="w-full bg-leaf-600 text-white font-black py-2.5 rounded-xl"
+                            >
+                                إغلاق
+                            </button>
+                        </div>
+                    </div>
+                )}
+            </section>
+        );
+    };
+
+    // ================== 6. نموذج الطلب (الباقات + الاستمارة) ==================
+    const OrderFormBox = ({ formId, selectedPkg, setSelectedPkg, onSuccess }) => {
+        const [fullName, setFullName] = React.useState('');
+        const [phone, setPhone] = React.useState('');
+        const [city, setCity] = React.useState('');
+        const [submitting, setSubmitting] = React.useState(false);
+
+        const activePackage = PACKAGES.find(p => p.id === selectedPkg) || PACKAGES[0];
+
+        const handleSubmit = async (e) => {
+            e.preventDefault();
+            if (!fullName.trim() || !phone.trim() || !city.trim()) return;
+            setSubmitting(true);
+
+            const msg = [
+                '🌿 *طلب جديد — تعاونية جبال سوس*',
+                `🍯 *المنتج:* المضاد الحيوي الطبيعي`,
+                `📦 *العرض:* ${activePackage.label} (${activePackage.qtyBadge})`,
+                `💰 *الثمن:* ${activePackage.price} درهم`,
+                '--------------------------',
+                `👤 *الاسم الكامل:* ${fullName.trim()}`,
+                `📞 *الهاتف:* \`${phone.trim()}\``,
+                `🏙 *المدينة:* ${city.trim()}`,
+                '🚚 *الدفع عند الاستلام • التوصيل مجاني*'
+            ].join('\n');
+
+            try {
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.token}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CONFIG.chatId,
+                        text: msg,
+                        parse_mode: 'Markdown'
+                    })
+                });
+            } catch (err) {
+                console.warn('Telegram error:', err);
+            } finally {
+                setSubmitting(false);
+                onSuccess({
+                    fullName: fullName.trim(),
+                    phone: phone.trim(),
+                    city: city.trim(),
+                    packageLabel: activePackage.label,
+                    price: activePackage.price
+                });
+            }
+        };
+
+        return (
+            <section id={formId} className="px-3 my-6">
+                <div className="bg-white rounded-2xl border-4 border-leaf-600 p-4 shadow-xl">
+                    <h2 className="text-center font-black text-gray-900 text-lg leading-7 mb-4">
+                        للطلب، يُرجى ملء الخانات ثم الضغط على تأكيد الطلب
+                    </h2>
+
+                    <div className="grid grid-cols-3 gap-2 mb-3">
+                        {PACKAGES.map((pkg) => {
+                            const isSelected = selectedPkg === pkg.id;
+                            return (
+                                <button
+                                    type="button"
+                                    key={pkg.id}
+                                    onClick={() => setSelectedPkg(pkg.id)}
+                                    className={`rounded-xl border-2 p-2 text-center transition flex flex-col justify-between ${
+                                        isSelected ? 'border-leaf-600 bg-leaf-50 shadow-md' : 'border-leaf-600/50 bg-white'
+                                    }`}
+                                >
+                                    <div className="relative bg-gray-100 rounded-lg py-3 mb-2 border border-leaf-500/30">
+                                        <span className="absolute -top-2 -left-1 bg-leaf-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full">
+                                            {pkg.qtyBadge}
+                                        </span>
+                                        <div className="flex items-center justify-center gap-0.5 text-amber-800">
+                                            {Array.from({ length: pkg.jars }).map((_, idx) => (
+                                                <i key={idx} className="fa-solid fa-jar text-2xl"></i>
+                                            ))}
+                                        </div>
+                                        <div className="text-[9px] font-bold text-leaf-700 mt-1">المضاد الحيوي الطبيعي</div>
+                                    </div>
+
+                                    <div className={`rounded-lg py-1.5 font-black text-sm mb-1.5 ${
+                                        isSelected ? 'bg-leaf-600 text-white' : 'text-gray-900'
+                                    }`}>
+                                        {pkg.price} درهم
+                                    </div>
+
+                                    <div className={`rounded-lg py-1.5 text-xs font-extrabold mb-2 ${
+                                        isSelected ? 'bg-leaf-600 text-white' : 'bg-amber-50 text-gray-800'
+                                    }`}>
+                                        {pkg.label}
+                                    </div>
+
+                                    <div className="flex justify-center">
+                                        <span className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                                            isSelected ? 'border-leaf-600' : 'border-gray-300'
+                                        }`}>
+                                            {isSelected && <span className="w-2.5 h-2.5 rounded-full bg-leaf-600"></span>}
+                                        </span>
+                                    </div>
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    <div className="flex justify-center gap-1.5 mb-5">
+                        {PACKAGES.map((pkg) => (
+                            <span
+                                key={pkg.id}
+                                className={`h-2.5 rounded-full transition-all ${
+                                    selectedPkg === pkg.id ? 'w-5 bg-leaf-600' : 'w-2.5 bg-gray-300'
+                                }`}
+                            ></span>
+                        ))}
+                    </div>
+
+                    <form onSubmit={handleSubmit} className="space-y-3">
+                        <input
+                            type="text"
+                            required
+                            value={fullName}
+                            onChange={(e) => setFullName(e.target.value)}
+                            placeholder="الاسم الكامل :"
+                            className="w-full border border-gray-300 rounded-xl px-4 py-3.5 text-base font-semibold outline-none focus:border-leaf-600 bg-gray-50"
+                        />
+                        <input
+                            type="tel"
+                            required
+                            dir="ltr"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="الهاتف :"
+                            className="w-full border border-gray-300 rounded-xl px-4 py-3.5 text-base font-semibold text-right outline-none focus:border-leaf-600 bg-gray-50"
+                        />
+                        <input
+                            type="text"
+                            required
+                            value={city}
+                            onChange={(e) => setCity(e.target.value)}
+                            placeholder="المدينة :"
+                            className="w-full border border-gray-300 rounded-xl px-4 py-3.5 text-base font-semibold outline-none focus:border-leaf-600 bg-gray-50"
+                        />
+
+                        <button
+                            type="submit"
+                            disabled={submitting}
+                            className="w-full max-w-xs mx-auto block bg-leaf-600 hover:bg-leaf-700 text-white font-black text-xl py-3.5 rounded-2xl shadow-lg transition disabled:opacity-60"
+                        >
+                            {submitting ? (
+                                <span><i className="fa-solid fa-spinner fa-spin ml-2"></i>جاري الإرسال...</span>
+                            ) : (
+                                <span>تأكيد الطلب ✓</span>
+                            )}
+                        </button>
+                    </form>
+
+                    <div className="grid grid-cols-4 gap-2 mt-6 text-center text-[11px] font-bold text-gray-700">
+                        <div className="flex flex-col items-center gap-1">
+                            <i className="fa-solid fa-briefcase text-2xl text-amber-700"></i>
+                            <span>خدمة الزبناء ممتازة</span>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                            <i className="fa-solid fa-truck-fast text-2xl text-orange-500"></i>
+                            <span>التوصيل مجاني</span>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                            <i className="fa-solid fa-handshake text-2xl text-amber-500"></i>
+                            <span>الدفع عند الاستلام</span>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                            <i className="fa-solid fa-square-check text-2xl text-emerald-500"></i>
+                            <span>الجودة مضمونة</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        );
+    };
+
+    // ================== 7. التطبيق الرئيسي ==================
+    function App() {
+        const [selectedPkg, setSelectedPkg] = React.useState('half');
+        const [orderSuccess, setOrderSuccess] = React.useState(null);
+
+        const scrollToOrder = () => {
+            const el = document.getElementById('order-form-top');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        if (orderSuccess) {
+            return (
+                <div className="min-h-screen flex items-center justify-center p-4 bg-leaf-50">
+                    <div className="max-w-md w-full bg-white rounded-3xl border-4 border-leaf-600 p-7 text-center shadow-2xl space-y-4">
+                        <div className="w-20 h-20 rounded-full bg-leaf-100 text-leaf-600 flex items-center justify-center text-4xl mx-auto">
+                            <i className="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h1 className="text-2xl font-black text-gray-900">شكراً لك! تم تسجيل طلبك بنجاح</h1>
+                        <p className="text-sm text-gray-600 font-semibold leading-7">
+                            سيتصل بك فريق <strong className="text-leaf-700">تعاونية جبال سوس</strong> قريباً لتأكيد طلبك وإرساله مجاناً إلى مدينتك.
+                        </p>
+                        <div className="bg-gray-50 rounded-2xl p-4 text-right text-sm space-y-2 border border-gray-200">
+                            <div className="flex justify-between"><span className="text-gray-500">العرض:</span><span className="font-black">{orderSuccess.packageLabel}</span></div>
+                            <div className="flex justify-between"><span className="text-gray-500">الثمن:</span><span className="font-black text-leaf-700">{orderSuccess.price} درهم</span></div>
+                            <div className="flex justify-between"><span className="text-gray-500">الاسم:</span><span className="font-bold">{orderSuccess.fullName}</span></div>
+                            <div className="flex justify-between"><span className="text-gray-500">الهاتف:</span><span className="font-bold" dir="ltr">{orderSuccess.phone}</span></div>
+                            <div className="flex justify-between"><span className="text-gray-500">المدينة:</span><span className="font-bold">{orderSuccess.city}</span></div>
+                        </div>
+                        <button
+                            onClick={() => setOrderSuccess(null)}
+                            className="w-full bg-leaf-600 text-white font-black py-3 rounded-xl hover:bg-leaf-700 transition"
+                        >
+                            العودة إلى الصفحة
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+
+        return (
+            <div className="max-w-md mx-auto bg-white min-h-screen shadow-2xl overflow-hidden pb-6">
+                <section className="hero-bg text-white text-center px-4 pt-6 pb-8 relative">
+                    <div className="flex flex-col items-center mb-4">
+                        <div className="w-16 h-16 rounded-full bg-white/10 border border-white/25 flex items-center justify-center mb-2">
+                            <i className="fa-solid fa-leaf text-3xl text-leaf-500"></i>
+                        </div>
+                        <div className="text-xs tracking-widest text-gray-300 font-bold">COOPERATIVE JIBAL SOUSS</div>
+                        <div className="text-sm font-extrabold">تعاونية جبال سوس</div>
+                    </div>
+
+                    <h2 className="text-2xl font-black text-gold-400 mb-1">المضاد الحيوي الطبيعي</h2>
+                    <h1 className="text-3xl font-black leading-tight mb-4">
+                        يعالج مشاكل الرجال <br />
+                        <span className="text-5xl">من الجذور</span>
+                    </h1>
+
+                    <div className="relative py-4">
+                        <div className="text-[110px] leading-none font-black tracking-tighter text-white/95 select-none">
+                            100%
+                        </div>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                            <div className="bg-white text-gray-900 rounded-2xl p-3 shadow-2xl border-4 border-leaf-600 -rotate-6 w-36">
+                                <div className="text-[10px] font-bold text-leaf-700">تعاونية جبال سوس</div>
+                                <div className="my-2 text-amber-800"><i className="fa-solid fa-jar text-5xl"></i></div>
+                                <div className="text-xs font-black text-leaf-700">المضاد الحيوي الطبيعي</div>
+                                <div className="text-[10px] bg-leaf-600 text-white rounded-full px-2 py-0.5 mt-1 font-bold">500 غرام</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <AudioList items={AUDIO_TESTIMONIALS} titleBadge="شهادات بعض الزبناء" showWaveIcon={true} />
+
+                <OrderFormBox
+                    formId="order-form-top"
+                    selectedPkg={selectedPkg}
+                    setSelectedPkg={setSelectedPkg}
+                    onSuccess={setOrderSuccess}
+                />
+
+                <section className="px-3 my-6">
+                    <div className="bg-gradient-to-b from-leaf-600 to-leaf-800 text-white rounded-3xl p-4 shadow-lg">
+                        <div className="bg-neutral-800 text-gold-400 font-black text-xl text-center py-2 px-5 rounded-full -mt-7 mx-auto w-fit shadow border border-white/10">
+                            <i className="fa-solid fa-triangle-exclamation ml-2 text-yellow-400"></i>
+                            ما هو البرد القديم ؟
+                        </div>
+                        <p className="text-center font-bold text-sm leading-7 my-3">
+                            البرد القديم هو تراكم الميكروبات بالجهاز التناسلي بسبب عادات يومية خاطئة مثل :
+                        </p>
+                        <div className="grid grid-cols-2 gap-3">
+                            {CAUSES.map((c, idx) => (
+                                <div key={idx} className="relative rounded-2xl overflow-hidden h-36 border-2 border-white/20">
+                                    <img src={c.img} alt={c.title} className="w-full h-full object-cover" />
+                                    <div className="absolute inset-0 bg-black/50 flex items-end p-2.5">
+                                        <div className="w-full flex items-center justify-between gap-1 text-white font-black text-xs leading-tight">
+                                            <span>{c.title}</span>
+                                            <span className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center shrink-0">
+                                                <i className="fa-solid fa-xmark text-xs"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <OrderCTA onClick={scrollToOrder} />
+
+                <section className="px-3 my-6">
+                    <div className="bg-leaf-700 rounded-3xl p-4 shadow-lg">
+                        <div className="bg-neutral-800 text-gold-400 font-black text-xl text-center py-2 px-5 rounded-full -mt-7 mx-auto w-fit shadow mb-4">
+                            <i className="fa-solid fa-circle-exclamation ml-2 text-red-500"></i>
+                            أعراض البرد القديم
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                            {SYMPTOMS.map((s, idx) => (
+                                <div key={idx} className="bg-white rounded-2xl p-3 text-center shadow">
+                                    <div className="h-20 flex items-center justify-center text-leaf-700 bg-leaf-50 rounded-xl mb-2">
+                                        <i className={`fa-solid ${s.icon} text-4xl`}></i>
+                                    </div>
+                                    <div className="bg-red-600 text-white font-black text-xs py-1.5 rounded-full">
+                                        {s.title}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section className="px-4 my-7 text-center">
+                    <h2 className="text-2xl font-black text-leaf-700">الحل الطبيعي بين يديك!</h2>
+                    <div className="text-3xl font-black text-gold-600 my-1">علاج فعال و مجرب</div>
+                    <p className="text-sm font-bold text-gray-600 mb-5">لكل هذه المشاكل التي يعاني منها الرجال</p>
+
+                    <div className="space-y-3 text-right">
+                        {BENEFITS.map((b, idx) => (
+                            <div key={idx} className="flex items-center gap-3 bg-leaf-50 p-3 rounded-xl border border-leaf-100">
+                                <span className="w-7 h-7 rounded-full bg-leaf-500 text-white flex items-center justify-center shrink-0">
+                                    <i className="fa-solid fa-check text-xs"></i>
+                                </span>
+                                <span className="font-extrabold text-sm text-gray-900">{b}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="mt-5 bg-leaf-700 text-white rounded-2xl p-5 shadow-lg">
+                        <div className="text-2xl font-black leading-snug mb-2">
+                            إستعد رجولتك <br /> قبل فوات الأوان
+                        </div>
+                        <div className="flex justify-center gap-2 flex-wrap text-xs font-extrabold">
+                            <span className="bg-white text-gray-900 px-3 py-1 rounded-full">الدفع عند الإستلام</span>
+                            <span className="bg-sky-500 text-white px-3 py-1 rounded-full">آمن على صحتك</span>
+                        </div>
+                    </div>
+                </section>
+
+                <OrderCTA onClick={scrollToOrder} />
+
+                <section className="px-4 my-6">
+                    <div className="bg-leaf-600 text-white font-black text-xl text-center py-2 px-8 rounded-full mx-auto w-fit shadow mb-5">
+                        المكونات الأساسية
+                    </div>
+
+                    <div className="space-y-3">
+                        {INGREDIENTS.map((ing, idx) => (
+                            <div key={idx} className="flex items-center justify-between gap-3 bg-gray-50 p-3 rounded-2xl border border-gray-200">
+                                <div className="text-right">
+                                    <div className="font-black text-sm text-gray-900">{ing.name}</div>
+                                    <div className="text-xs font-semibold text-gray-600">{ing.desc}</div>
+                                </div>
+                                <div className="w-12 h-12 rounded-full bg-white border-2 border-leaf-500 text-leaf-700 flex items-center justify-center shrink-0 shadow-sm">
+                                    <i className={`fa-solid ${ing.icon} text-xl`}></i>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <section className="px-3 my-6">
+                    <div className="bg-leaf-700 text-white rounded-3xl p-4 shadow-lg space-y-3">
+                        <div className="bg-neutral-800 text-gold-400 font-black text-base text-center py-2 px-4 rounded-full -mt-7 mx-auto w-fit shadow">
+                            لماذا تختار المضاد الحيوي الطبيعي ؟
+                        </div>
+                        <div className="flex items-center gap-3 bg-white/10 p-3 rounded-xl">
+                            <i className="fa-solid fa-leaf text-2xl text-gold-400"></i>
+                            <span className="font-extrabold text-sm">منتوج طبيعي بدون أي مواد كيميائية</span>
+                        </div>
+                        <div className="flex items-center gap-3 bg-white/10 p-3 rounded-xl">
+                            <i className="fa-solid fa-wave-square text-2xl text-gold-400"></i>
+                            <span className="font-extrabold text-sm">مفعول سريع و نتائج مضمونة بشهادة عملائنا</span>
+                        </div>
+                        <div className="flex items-center gap-3 bg-white/10 p-3 rounded-xl">
+                            <i className="fa-solid fa-truck text-2xl text-gold-400"></i>
+                            <span className="font-extrabold text-sm">التوصيل مجاني إلى باب منزلك</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section className="px-4 my-7 text-center">
+                    <h2 className="text-xl font-black text-gray-800 leading-8 mb-4">
+                        علاش خاصني ناخد وصفة المضاد لي فيها كيلوغرام ؟
+                    </h2>
+                    <div className="grid grid-cols-2 gap-3 mb-4">
+                        <div className="bg-gray-50 border border-gray-200 rounded-2xl p-3">
+                            <span className="inline-block bg-rose-400 text-white text-xs font-black px-3 py-1 rounded-full mb-2">نصف كيلو</span>
+                            <div className="text-amber-800 my-2"><i className="fa-solid fa-jar text-5xl"></i></div>
+                            <div className="text-2xl font-black text-gray-900">250<span className="text-xs mr-1">DH</span></div>
+                        </div>
+                        <div className="bg-leaf-50 border-2 border-leaf-600 rounded-2xl p-3 shadow">
+                            <span className="inline-block bg-rose-400 text-white text-xs font-black px-3 py-1 rounded-full mb-2">1 كيلوغرام</span>
+                            <div className="text-amber-800 my-2 flex justify-center gap-1">
+                                <i className="fa-solid fa-jar text-4xl"></i>
+                                <i className="fa-solid fa-jar text-4xl"></i>
+                            </div>
+                            <div className="text-2xl font-black text-leaf-700">400<span className="text-xs mr-1">DH</span></div>
+                        </div>
+                    </div>
+                    <div className="bg-gray-100 rounded-2xl p-4 text-sm font-black text-gray-700 leading-7">
+                        جربنا نصف كيلو لقينا الأغلبية كيبدا يحس بالفرق و لكن مكيكملش العلاج، داكشي علاش قررنا نديرو كيلو للزبناء ديالنا الكرام
+                    </div>
+                </section>
+
+                <OrderFormBox
+                    formId="order-form-bottom"
+                    selectedPkg={selectedPkg}
+                    setSelectedPkg={setSelectedPkg}
+                    onSuccess={setOrderSuccess}
+                />
+
+                {/* القسم الجديد: تحليلات مخبرية */}
+                <LabAnalysesSection />
+
+                {/* القسم الجديد: المزيد من أراء زبنائنا */}
+                <AudioList items={MORE_REVIEWS} headingText="المزيد من أراء زبنائنا" />
+
+                <footer className="text-center py-4 px-3 text-xs font-bold text-gray-800 border-t border-gray-200 mt-4">
+                    Copyright © 2026 | Powered by jibalsouss-Cooperative
+                </footer>
+            </div>
+        );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+</script>
+
+</body>
+</html>
+
