@@ -1,0 +1,643 @@
+تمت إضافة قسم الزبناء الذين طلبوا هذا المنتج طلبوا أيضا بالمنتجات الخمسة والأسعار المرفقة (آلة تحضير الهمبرغر 179DH، سيليكون القلاية الهوائية (قطعتين) 49DH، مكنسة كهربائية 4 في 1 349DH، آلة البانيني والشواء 2 في 1 499DH، وخزانة الأواني 449DH مع إمكانية إضافتها مباشرة إلى الطلب أو فتح نافذة طلب سريعة تُرسل إلى تيليجرام)، متبوعاً ببانر واتساب (06 69 43 68 93) وبريد التواصل (info@ cuisinemall.ma).
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUISINE MALL | حاويات زجاجية لحفظ زيت الزيتون</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mint: { 50: '#ecfdf5', 100: '#d1fae5', 500: '#10b981', 600: '#1e9b73', 700: '#157959' }
+                    },
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f5f4;
+            color: #111827;
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+    // ================== 1. إعدادات بوت تيليجرام وواتساب ==================
+    const TELEGRAM_CONFIG = {
+        token: "8214351097:AAHTIhbdDp0KYDGNS36Dota83XGkvCbbb2A",
+        chatId: "1335982188"
+    };
+
+    const WHATSAPP_NUMBER = "212669436893";
+    const WHATSAPP_DISPLAY = "06 69 43 68 93";
+    const CONTACT_EMAIL = "info@cuisinemall.ma";
+    const SHIPPING_FEE = 29;
+
+    // ================== 2. الأحجام والمنتجات الإضافية ==================
+    const SIZES = [
+        { id: '10L', label: '10 لتر ب 299 درهم', shortLabel: '10L', price: 299, oldPrice: 450 },
+        { id: '15L', label: '15 لتر ب 349 درهم', shortLabel: '15L', price: 349, oldPrice: 499 },
+        { id: '20L', label: '20 لتر ب 399 درهم', shortLabel: '20L', price: 399, oldPrice: 549 }
+    ];
+
+    const ALSO_BOUGHT = [
+        {
+            id: 'burger-maker',
+            title: 'آلة تحضير الهمبرغر',
+            price: 179,
+            oldPrice: 400,
+            icon: 'fa-burger',
+            img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80'
+        },
+        {
+            id: 'airfryer-silicone',
+            title: 'سيليكون القلاية الهوائية (قطعتين)',
+            price: 49,
+            oldPrice: 130,
+            icon: 'fa-layer-group',
+            img: 'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=600&q=80'
+        },
+        {
+            id: 'vacuum-4in1',
+            title: 'مكنسة كهربائية 4 في 1',
+            price: 349,
+            oldPrice: 660,
+            icon: 'fa-wind',
+            img: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=600&q=80'
+        },
+        {
+            id: 'panini-grill',
+            title: 'آلة البانيني والشواء 2 في 1',
+            price: 499,
+            oldPrice: 600,
+            icon: 'fa-fire-burner',
+            img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80'
+        },
+        {
+            id: 'dish-rack',
+            title: 'خزانة الأواني',
+            price: 449,
+            oldPrice: 750,
+            icon: 'fa-boxes-stacked',
+            img: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80'
+        }
+    ];
+
+    // ================== 3. الشعار والهيرو ==================
+    const BrandHero = ({ onScrollOrder }) => (
+        <section className="bg-white px-4 pt-5 pb-6 text-center border-b border-gray-200">
+            <div className="flex flex-col items-center mb-3">
+                <div className="w-20 h-16 flex items-center justify-center text-gray-600">
+                    <i className="fa-solid fa-hat-chef text-5xl"></i>
+                </div>
+                <div className="text-3xl font-black tracking-tight text-gray-600 leading-none">
+                    CUISINE <span className="text-mint-600">MALL</span>
+                </div>
+                <div className="text-sm font-bold text-gray-600 mt-1">
+                    أحدث تجهيزات المطبخ بين يديك
+                </div>
+            </div>
+
+            <h1 className="text-3xl font-black text-gray-900 leading-snug mb-4">
+                احفظ نكهة زيت الزيتون مع حاويات زجاجية تحافظ على جودته لأطول مدة!
+            </h1>
+
+            <div className="relative rounded-2xl overflow-hidden border border-gray-200 shadow-md mb-4">
+                <img
+                    src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=80"
+                    alt="حاويات زيت الزيتون"
+                    className="w-full h-72 object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-4 text-white">
+                    <div className="flex justify-center gap-2 flex-wrap mb-2">
+                        <span className="bg-lime-400 text-gray-900 font-black text-xs px-3 py-1 rounded-full shadow">10 لتر</span>
+                        <span className="bg-lime-400 text-gray-900 font-black text-xs px-3 py-1 rounded-full shadow">15 لتر</span>
+                        <span className="bg-lime-400 text-gray-900 font-black text-xs px-3 py-1 rounded-full shadow">20 لتر</span>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={onScrollOrder}
+                        className="w-full bg-mint-600 hover:bg-mint-700 text-white font-black py-2.5 rounded-xl text-base shadow transition"
+                    >
+                        أطلب الآن ولن تندم أبدا
+                    </button>
+                </div>
+            </div>
+        </section>
+    );
+
+    // ================== 4. استمارة الطلب التفاعلية ==================
+    const OrderSection = ({ selectedSizeId, setSelectedSizeId, extraAddon, setExtraAddon, onSuccess }) => {
+        const [fullName, setFullName] = React.useState('');
+        const [phone, setPhone] = React.useState('');
+        const [address, setAddress] = React.useState('');
+        const [city, setCity] = React.useState('');
+        const [submitting, setSubmitting] = React.useState(false);
+
+        const currentSize = SIZES.find(s => s.id === selectedSizeId) || SIZES[0];
+        const addonPrice = extraAddon ? extraAddon.price : 0;
+        const total = currentSize.price + addonPrice + SHIPPING_FEE;
+
+        const handleSubmit = async (e) => {
+            e.preventDefault();
+            if (!fullName.trim() || !phone.trim() || !address.trim() || !city.trim()) return;
+            setSubmitting(true);
+
+            const msg = [
+                '🫒 *طلب جديد — CUISINE MALL*',
+                '🏺 *المنتج:* حاويات زجاجية لحفظ زيت الزيتون',
+                `📏 *الحجم:* ${currentSize.shortLabel} (${currentSize.price} درهم)`,
+                extraAddon ? `➕ *إضافة:* ${extraAddon.title} (${extraAddon.price} درهم)` : null,
+                `🚚 *مصاريف التوصيل:* ${SHIPPING_FEE} درهم`,
+                `💰 *المجموع:* ${total} درهم`,
+                '--------------------------',
+                `👤 *الاسم الكامل:* ${fullName.trim()}`,
+                `📞 *الهاتف:* \`${phone.trim()}\``,
+                `📍 *العنوان الكامل:* ${address.trim()}`,
+                `🏙 *المدينة:* ${city.trim()}`
+            ].filter(Boolean).join('\n');
+
+            try {
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.token}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CONFIG.chatId,
+                        text: msg,
+                        parse_mode: 'Markdown'
+                    })
+                });
+            } catch (err) {
+                console.warn('Telegram error:', err);
+            } finally {
+                setSubmitting(false);
+                onSuccess({
+                    sizeLabel: currentSize.shortLabel,
+                    itemPrice: currentSize.price,
+                    extraAddon,
+                    shipping: SHIPPING_FEE,
+                    total,
+                    fullName: fullName.trim(),
+                    phone: phone.trim(),
+                    address: address.trim(),
+                    city: city.trim()
+                });
+            }
+        };
+
+        return (
+            <section id="order-box" className="px-4 py-6 bg-white">
+                <h2 className="text-center text-2xl font-black text-gray-900 mb-1">
+                    حاويات زجاجية لتخزين زيت الزيتون
+                </h2>
+
+                <div className="flex items-baseline justify-center gap-2 mb-2">
+                    <span className="text-sm font-black text-red-500 line-through">
+                        {currentSize.oldPrice}DH
+                    </span>
+                    <span className="text-4xl font-black text-emerald-700">
+                        {currentSize.price}DH
+                    </span>
+                </div>
+
+                <p className="text-center text-lg font-extrabold text-emerald-700 mb-5">
+                    للطلب المرجو ملأ الإستمارة أسفله
+                </p>
+
+                <div className="rounded-3xl border-2 border-mint-600 p-4 sm:p-5 bg-white shadow-sm">
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                        <div>
+                            <div className="flex items-center gap-2.5 mb-3">
+                                <span className="w-7 h-7 rounded-full bg-mint-600 text-white font-black text-sm flex items-center justify-center">1</span>
+                                <h3 className="text-lg font-black text-gray-900">المرجو إختيار الحجم</h3>
+                            </div>
+
+                            <div className="space-y-2.5">
+                                {SIZES.map((sz) => {
+                                    const active = sz.id === selectedSizeId;
+                                    return (
+                                        <button
+                                            type="button"
+                                            key={sz.id}
+                                            onClick={() => setSelectedSizeId(sz.id)}
+                                            className={`w-full rounded-xl px-4 py-3.5 border flex items-center justify-between font-black text-base transition ${
+                                                active
+                                                    ? 'bg-mint-600 text-white border-mint-600 shadow'
+                                                    : 'bg-white text-gray-900 border-gray-300 hover:border-mint-600'
+                                            }`}
+                                        >
+                                            <span>{sz.label}</span>
+                                            <span className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                                                active ? 'border-white bg-white' : 'border-gray-400'
+                                            }`}>
+                                                {active && <span className="w-2.5 h-2.5 rounded-full bg-mint-600"></span>}
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        {extraAddon && (
+                            <div className="bg-emerald-50 border border-emerald-300 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-sm font-black text-emerald-900">
+                                <span>إضافة مختارة: {extraAddon.title} (+{extraAddon.price}DH)</span>
+                                <button
+                                    type="button"
+                                    onClick={() => setExtraAddon(null)}
+                                    className="text-xs text-red-600 underline"
+                                >
+                                    إزالة
+                                </button>
+                            </div>
+                        )}
+
+                        <div className="pt-2">
+                            <div className="flex items-center gap-2.5 mb-3">
+                                <span className="w-7 h-7 rounded-full bg-mint-600 text-white font-black text-sm flex items-center justify-center">2</span>
+                                <h3 className="text-lg font-black text-gray-900">معلومات التوصيل</h3>
+                            </div>
+
+                            <div className="space-y-3">
+                                <input
+                                    type="text"
+                                    required
+                                    value={fullName}
+                                    onChange={(e) => setFullName(e.target.value)}
+                                    placeholder="الإسم الكامل"
+                                    className="w-full rounded-xl border border-gray-300 px-4 py-3.5 text-base font-semibold outline-none focus:border-mint-600"
+                                />
+                                <input
+                                    type="tel"
+                                    required
+                                    dir="ltr"
+                                    value={phone}
+                                    onChange={(e) => setPhone(e.target.value)}
+                                    placeholder="الهاتف"
+                                    className="w-full rounded-xl border border-gray-300 px-4 py-3.5 text-base font-semibold text-right outline-none focus:border-mint-600"
+                                />
+                                <input
+                                    type="text"
+                                    required
+                                    value={address}
+                                    onChange={(e) => setAddress(e.target.value)}
+                                    placeholder="العنوان الكامل"
+                                    className="w-full rounded-xl border border-gray-300 px-4 py-3.5 text-base font-semibold outline-none focus:border-mint-600"
+                                />
+                                <input
+                                    type="text"
+                                    required
+                                    value={city}
+                                    onChange={(e) => setCity(e.target.value)}
+                                    placeholder="المدينة"
+                                    className="w-full rounded-xl border border-gray-300 px-4 py-3.5 text-base font-semibold outline-none focus:border-mint-600"
+                                />
+                            </div>
+                        </div>
+
+                        <div className="bg-gray-100 rounded-xl px-4 py-3 flex items-center justify-between border border-gray-200">
+                            <div className="flex items-center gap-3">
+                                <i className="fa-solid fa-truck-fast text-2xl text-gray-700"></i>
+                                <div className="text-right">
+                                    <div className="font-black text-sm text-gray-900">مصاريف التوصيل</div>
+                                    <div className="text-xs font-semibold text-gray-600">توصيل سريع لباب المنزل</div>
+                                </div>
+                            </div>
+                            <div className="font-black text-lg text-emerald-700">{SHIPPING_FEE} درهم</div>
+                        </div>
+
+                        <div className="bg-gray-100 rounded-xl px-4 py-3.5 flex items-center justify-between border border-gray-200">
+                            <div className="flex items-center gap-3">
+                                <i className="fa-solid fa-wallet text-2xl text-gray-700"></i>
+                                <span className="font-black text-lg text-gray-900">المجموع</span>
+                            </div>
+                            <span className="font-black text-2xl text-emerald-700">{total} درهم</span>
+                        </div>
+
+                        <button
+                            type="submit"
+                            disabled={submitting}
+                            className="w-full bg-mint-600 hover:bg-mint-700 text-white font-black text-2xl py-3.5 rounded-xl shadow-md transition disabled:opacity-60"
+                        >
+                            {submitting ? 'جاري الإرسال...' : 'أطلب الآن'}
+                        </button>
+                    </form>
+                </div>
+
+                <div className="grid grid-cols-4 gap-2 mt-6 text-center text-xs font-extrabold text-gray-700">
+                    <div className="flex flex-col items-center gap-1.5">
+                        <div className="w-12 h-12 rounded-full bg-mint-50 text-mint-600 flex items-center justify-center text-xl">
+                            <i className="fa-solid fa-headset"></i>
+                        </div>
+                        <span>خدمة الزبناء ممتازة</span>
+                    </div>
+                    <div className="flex flex-col items-center gap-1.5">
+                        <div className="w-12 h-12 rounded-full bg-mint-50 text-mint-600 flex items-center justify-center text-xl">
+                            <i className="fa-solid fa-truck"></i>
+                        </div>
+                        <span>التوصيل سريع</span>
+                    </div>
+                    <div className="flex flex-col items-center gap-1.5">
+                        <div className="w-12 h-12 rounded-full bg-mint-50 text-mint-600 flex items-center justify-center text-xl">
+                            <i className="fa-solid fa-money-bill-wave"></i>
+                        </div>
+                        <span>الدفع عند الإستلام</span>
+                    </div>
+                    <div className="flex flex-col items-center gap-1.5">
+                        <div className="w-12 h-12 rounded-full bg-mint-50 text-mint-600 flex items-center justify-center text-xl">
+                            <i className="fa-solid fa-certificate"></i>
+                        </div>
+                        <span>الجودة مضمونة</span>
+                    </div>
+                </div>
+            </section>
+        );
+    };
+
+    // ================== 5. قسم "الزبناء الذين طلبوا هذا المنتج طلبوا أيضا" + واتساب ==================
+    const AlsoBoughtSection = ({ onAddAddon, onQuickOrder }) => (
+        <section className="pt-4">
+            <div className="px-3 mb-6">
+                <h2 className="text-center text-3xl font-black text-emerald-700 leading-snug mb-5">
+                    الزبناء الذين طلبوا هذا المنتج طلبوا أيضا
+                </h2>
+
+                <div className="grid grid-cols-2 gap-3">
+                    {ALSO_BOUGHT.map((item) => (
+                        <div
+                            key={item.id}
+                            className="bg-white rounded-xl border border-gray-300 p-2.5 shadow-sm flex flex-col justify-between text-center"
+                        >
+                            <div>
+                                <div className="h-36 rounded-lg overflow-hidden bg-gray-100 mb-2.5 border border-gray-200">
+                                    <img
+                                        src={item.img}
+                                        alt={item.title}
+                                        className="w-full h-full object-cover"
+                                    />
+                                </div>
+                                <h3 className="font-black text-gray-900 text-sm leading-snug min-h-[2.5rem] flex items-center justify-center">
+                                    {item.title}
+                                </h3>
+                                <div className="text-xl font-black text-emerald-700 mt-1">
+                                    {item.price}DH
+                                </div>
+                                <div className="text-lg font-black text-red-600 line-through decoration-2 leading-tight">
+                                    {item.oldPrice}DH
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-1.5 mt-3">
+                                <button
+                                    type="button"
+                                    onClick={() => onAddAddon(item)}
+                                    className="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-[11px] py-1.5 rounded-lg transition"
+                                >
+                                    + أضف للطلب
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => onQuickOrder(item)}
+                                    className="bg-mint-600 hover:bg-mint-700 text-white font-extrabold text-[11px] py-1.5 rounded-lg transition"
+                                >
+                                    اطلبه الآن
+                                </button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* بانر واتساب */}
+            <div className="bg-[#23b083] text-white text-center py-8 px-4 space-y-3">
+                <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-16 h-16 mx-auto rounded-2xl bg-white text-[#23b083] flex items-center justify-center text-4xl shadow-lg hover:scale-105 transition"
+                    aria-label="واتساب"
+                >
+                    <i className="fa-brands fa-whatsapp"></i>
+                </a>
+                <h3 className="text-3xl font-black leading-snug">
+                    للإستفسار أو للطلب على الواتساب:
+                </h3>
+                <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    dir="ltr"
+                    className="inline-block text-3xl font-black text-[#e91e63] bg-white/95 px-5 py-1.5 rounded-xl shadow"
+                >
+                    {WHATSAPP_DISPLAY}
+                </a>
+            </div>
+
+            {/* زر القائمة والبريد */}
+            <footer className="bg-white py-5 px-4 text-center space-y-4">
+                <button
+                    type="button"
+                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                    className="mx-auto bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-md text-xl transition"
+                    aria-label="العودة للأعلى"
+                >
+                    <i className="fa-solid fa-bars"></i>
+                </button>
+                <div className="text-lg font-bold text-gray-600" dir="ltr">
+                    Contact us: {CONTACT_EMAIL}
+                </div>
+            </footer>
+        </section>
+    );
+
+    // ================== 6. نافذة طلب سريع للمنتجات الإضافية ==================
+    const QuickProductModal = ({ product, onClose, onSuccess }) => {
+        const [fullName, setFullName] = React.useState('');
+        const [phone, setPhone] = React.useState('');
+        const [city, setCity] = React.useState('');
+        const [sending, setSending] = React.useState(false);
+
+        if (!product) return null;
+
+        const handleSend = async (e) => {
+            e.preventDefault();
+            setSending(true);
+            const msg = [
+                '🛒 *طلب سريع — CUISINE MALL*',
+                `📦 *المنتج:* ${product.title}`,
+                `💰 *الثمن:* ${product.price} درهم`,
+                `👤 *الاسم:* ${fullName.trim()}`,
+                `📞 *الهاتف:* \`${phone.trim()}\``,
+                `🏙 *المدينة:* ${city.trim()}`
+            ].join('\n');
+
+            try {
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.token}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CONFIG.chatId,
+                        text: msg,
+                        parse_mode: 'Markdown'
+                    })
+                });
+            } finally {
+                setSending(false);
+                onSuccess({
+                    sizeLabel: product.title,
+                    itemPrice: product.price,
+                    extraAddon: null,
+                    shipping: SHIPPING_FEE,
+                    total: product.price + SHIPPING_FEE,
+                    fullName: fullName.trim(),
+                    phone: phone.trim(),
+                    address: 'طلب سريع',
+                    city: city.trim()
+                });
+                onClose();
+            }
+        };
+
+        return (
+            <div className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4" onClick={onClose}>
+                <div className="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3" onClick={(e) => e.stopPropagation()}>
+                    <div className="flex items-center justify-between border-b pb-2">
+                        <h3 className="font-black text-gray-900 text-base">{product.title}</h3>
+                        <button onClick={onClose} className="text-gray-400 hover:text-black">
+                            <i className="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+                    <div className="text-center font-black text-2xl text-emerald-700">{product.price}DH</div>
+                    <form onSubmit={handleSend} className="space-y-2.5">
+                        <input required type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="الاسم الكامل" className="w-full border rounded-xl px-3.5 py-2.5 text-sm" />
+                        <input required type="tel" dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="الهاتف" className="w-full border rounded-xl px-3.5 py-2.5 text-sm text-right" />
+                        <input required type="text" value={city} onChange={(e) => setCity(e.target.value)} placeholder="المدينة" className="w-full border rounded-xl px-3.5 py-2.5 text-sm" />
+                        <button disabled={sending} type="submit" className="w-full bg-mint-600 text-white font-black py-3 rounded-xl">
+                            {sending ? 'جاري الإرسال...' : 'تأكيد الطلب'}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        );
+    };
+
+    // ================== 7. التطبيق الرئيسي ==================
+    function App() {
+        const [selectedSizeId, setSelectedSizeId] = React.useState('10L');
+        const [extraAddon, setExtraAddon] = React.useState(null);
+        const [quickProduct, setQuickProduct] = React.useState(null);
+        const [orderDone, setOrderDone] = React.useState(null);
+        const [toast, setToast] = React.useState(null);
+
+        const showToast = (txt) => {
+            setToast(txt);
+            setTimeout(() => setToast(null), 2200);
+        };
+
+        const scrollToOrder = () => {
+            const el = document.getElementById('order-box');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        if (orderDone) {
+            return (
+                <div className="min-h-screen flex items-center justify-center p-4 bg-mint-50">
+                    <div className="max-w-md w-full bg-white rounded-3xl border-2 border-mint-600 p-7 text-center shadow-xl space-y-4">
+                        <div className="w-16 h-16 rounded-full bg-mint-100 text-mint-600 flex items-center justify-center text-3xl mx-auto">
+                            <i className="fa-solid fa-check"></i>
+                        </div>
+                        <h1 className="text-2xl font-black text-gray-900">تم تسجيل طلبك بنجاح!</h1>
+                        <p className="text-sm text-gray-600 font-bold">
+                            سيتواصل معك فريق CUISINE MALL لتأكيد التوصيل إلى باب منزلك.
+                        </p>
+                        <div className="bg-gray-50 rounded-2xl p-4 text-right text-sm space-y-2 border">
+                            <div className="flex justify-between"><span>المنتج/الحجم:</span><span className="font-black">{orderDone.sizeLabel}</span></div>
+                            {orderDone.extraAddon && (
+                                <div className="flex justify-between"><span>إضافة:</span><span className="font-bold">{orderDone.extraAddon.title}</span></div>
+                            )}
+                            <div className="flex justify-between"><span>التوصيل:</span><span className="font-bold">{orderDone.shipping} درهم</span></div>
+                            <div className="flex justify-between"><span>المجموع:</span><span className="font-black text-emerald-700">{orderDone.total} درهم</span></div>
+                            <div className="flex justify-between"><span>الزبون:</span><span className="font-bold">{orderDone.fullName}</span></div>
+                            <div className="flex justify-between"><span>الهاتف:</span><span className="font-bold" dir="ltr">{orderDone.phone}</span></div>
+                            <div className="flex justify-between"><span>المدينة:</span><span className="font-bold">{orderDone.city}</span></div>
+                        </div>
+                        <button
+                            onClick={() => { setOrderDone(null); setExtraAddon(null); }}
+                            className="w-full bg-mint-600 text-white font-black py-3 rounded-xl hover:bg-mint-700 transition"
+                        >
+                            العودة إلى الصفحة
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+
+        return (
+            <div className="max-w-md mx-auto bg-white min-h-screen shadow-2xl">
+                <BrandHero onScrollOrder={scrollToOrder} />
+
+                <OrderSection
+                    selectedSizeId={selectedSizeId}
+                    setSelectedSizeId={setSelectedSizeId}
+                    extraAddon={extraAddon}
+                    setExtraAddon={setExtraAddon}
+                    onSuccess={setOrderDone}
+                />
+
+                <section className="px-4 py-6 text-center space-y-4 border-t border-gray-100">
+                    <h2 className="text-3xl font-black text-gray-900 leading-snug">
+                        إياك وتخزين الزيت بالعبوات البلاستيكية
+                    </h2>
+                    <p className="text-base font-semibold text-gray-700 leading-8">
+                        حذّرت وزارة الفلاحة من المخاطر الصحّية التي قد يُسببها تخزين زيت الزيتون في "العبوات البلاستيكيّة"، لإحتوائها على مواد كيميائيّة تتفاعل مع الزيت وتكون بكتيريا خصوصا عندما يكون التخزين لفترة طويلة.
+                    </p>
+                </section>
+
+                <AlsoBoughtSection
+                    onAddAddon={(item) => {
+                        setExtraAddon(item);
+                        showToast(`تمت إضافة ${item.title} إلى الطلب`);
+                        scrollToOrder();
+                    }}
+                    onQuickOrder={(item) => setQuickProduct(item)}
+                />
+
+                <QuickProductModal
+                    product={quickProduct}
+                    onClose={() => setQuickProduct(null)}
+                    onSuccess={setOrderDone}
+                />
+
+                {toast && (
+                    <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg">
+                        {toast}
+                    </div>
+                )}
+            </div>
+        );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+</script>
+
+</body>
+</html>
+
