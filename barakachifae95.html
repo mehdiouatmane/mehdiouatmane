@@ -65,6 +65,13 @@
 <body>
   <div id="root"></div>
   <script type="text/babel">
+
+
+
+
+
+
+    
     // ================== 1. إعدادات تيليجرام والتواصل ==================
     const TELEGRAM_CONFIG = {
       token: "8214351097:AAHTIhbdDp0KYDGNS36Dota83XGkvCbbb2A",
@@ -90,16 +97,17 @@
     
     // ================== 2. منتجات وباقات العسل الطبيعي ==================
     const HONEY_IMAGES = {
-      jarMain: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=80',
-      combGold: 'https://images.unsplash.com/photo-1516594798947-e65505dbb29d?auto=format&fit=crop&w=900&q=80',
-      spoonPour: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80',
-      apiaryJars: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80'
+      jarMain: 'https://raw.githubusercontent.com/mehdiouatmane/mehdiouatmane/refs/heads/main/barakachifae/Screenshot_20261212_165951_Chrome.jpg',
+      combGold: 'https://raw.githubusercontent.com/mehdiouatmane/mehdiouatmane/refs/heads/main/barakachifae/Screenshot_20261212_164705_Chrome.jpg',
+      spoonPour: 'https://raw.githubusercontent.com/mehdiouatmane/mehdiouatmane/refs/heads/main/barakachifae/Screenshot_20261212_143745_Chrome.jpg',
+      apiaryJars: 'https://raw.githubusercontent.com/mehdiouatmane/mehdiouatmane/refs/heads/main/barakachifae/Screenshot_20261212_165958_Chrome.jpg'
     };
 
     const PRODUCTS = [
+      
       {
         id: 'baraka-honey-pack',
-        title: 'باقة خيرات النحال - عسل طبيعي ومضاد حيوي',
+        title: 'عسل السعادة',
         shortTitle: 'باقة خيرات النحال',
         badge: 'الأكثر طلباً',
         discount: '-50%',
@@ -131,9 +139,11 @@
           { id: 'a3', title: 'تجربة صوتية من أحد زبنائنا', duration: '1:02' }
         ]
       },
+
+      
       {
         id: 'daghmous-sidr-honey',
-        title: 'باقة عسل الدغموس والسدر - نقاء جبلي أصيل',
+        title: 'عسل سعادة',
         shortTitle: 'عسل الدغموس والسدر',
         badge: 'جودة مضمونة',
         discount: '-34%',
@@ -164,9 +174,11 @@
           { id: 'b2', title: 'تجربة صوتية من أحد زبنائنا', duration: '0:44' }
         ]
       },
+
+      
       {
         id: 'royal-honey-pack',
-        title: 'باقة العسل الملكي بالغذاء الملكي والجينسنغ',
+        title: 'العسل باقة كاملة',
         shortTitle: 'الباقة الملكية للعسل',
         badge: 'عرض خاص',
         discount: '-25%',
@@ -199,6 +211,15 @@
       }
     ];
 
+
+
+
+
+
+
+
+
+    
     // ================== 3. أيقونة اليد الذهبية ==================
     const GoldHandIcon = ({ direction = 'pointer', flip = false }) => {
       const iconClass =
