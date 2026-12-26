@@ -49,6 +49,19 @@
     }
   </style>
 </head>
+
+
+
+
+
+
+
+
+
+
+
+
+  
 <body>
   <div id="root"></div>
   <script type="text/babel">
@@ -60,6 +73,21 @@
     const SHIPPING_FEE = 29;
     const WHATSAPP_NUMBER = "212629846173";
 
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    
     // ================== 2. منتجات وباقات العسل الطبيعي ==================
     const HONEY_IMAGES = {
       jarMain: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=80',
@@ -221,6 +249,11 @@
 
 
 
+
+
+
+    
+
     
     // ================== 4. الهيدر العلوي ==================
     const TopBar = ({ onGoHome }) => (
@@ -259,6 +292,13 @@
 
 
 
+
+
+
+
+
+
+    
 
 
     
@@ -327,6 +367,14 @@
 
 
 
+
+
+
+
+
+
+    
+
     
 
     // ================== 6. الصفحة الرئيسية (بطاقة المنتج كما في الصورة) ==================
@@ -340,11 +388,6 @@
 
       return (
         <main className="px-3 pt-5 space-y-4">
-
-
-
-
-
 
 
 
@@ -365,7 +408,7 @@
 
 
 
-
+          
 
           
           <div className="relative">
@@ -378,10 +421,6 @@
               className="w-full bg-white border border-slate-300 focus:border-baraka-green rounded-full pr-11 pl-4 py-3 text-sm font-bold outline-none shadow-sm"
             />
           </div>
-
-
-
-
 
 
 
@@ -469,6 +508,42 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+    
 
     
     // ================== 7. صفحة المنتج ==================
@@ -597,6 +672,11 @@
 
 
 
+
+
+
+
+          
           
 
           
@@ -606,6 +686,7 @@
               title="شاهد الفيديو"
               subtitle="معاينة حية للعسل"
               subtitleIcon="fa-regular fa-circle-dot text-red-600"
+              direction="down"
             />
             <div className="relative rounded-3xl overflow-hidden bg-slate-900 shadow-lg border border-slate-200">
               {product.videoUrl ? (
@@ -660,6 +741,7 @@
               title="شاهد الصور"
               subtitle="معاينة صور العسل"
               subtitleIcon="fa-regular fa-images"
+              direction="down"
             />
             <div className="bg-white rounded-3xl border border-slate-200 p-3 shadow-sm space-y-3">
               <div className="relative rounded-2xl overflow-hidden h-64 bg-slate-100">
@@ -705,6 +787,7 @@
             <SectionBanner
               title="وصف المنتج"
               subtitle="مواصفات ومكونات العسل"
+              direction="down"
             />
             <div className="space-y-2.5">
               {accordions.map((acc) => {
