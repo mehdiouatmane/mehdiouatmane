@@ -204,6 +204,24 @@
       </div>
     );
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+    
     // ================== 4. الهيدر العلوي ==================
     const TopBar = ({ onGoHome }) => (
       <header className="sticky top-0 z-40 bg-white shadow-sm">
@@ -234,6 +252,16 @@
       </header>
     );
 
+
+
+
+
+
+
+
+
+
+    
     // ================== 5. الفوتر الزيتوني ==================
     const OliveFooter = ({ onGoHome, onJumpOrder }) => (
       <footer className="bg-baraka-footer text-white px-5 pt-8 pb-24 mt-8 text-center">
@@ -284,6 +312,23 @@
       </footer>
     );
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
     // ================== 6. الصفحة الرئيسية (بطاقة المنتج كما في الصورة) ==================
     const HomePage = ({ onSelectProduct }) => {
       const [search, setSearch] = React.useState('');
@@ -295,10 +340,34 @@
 
       return (
         <main className="px-3 pt-5 space-y-4">
+
+
+
+
+
+
+
+
+
+
+          
+
+          
           <div className="text-center space-y-1">
             <h1 className="text-2xl font-black text-baraka-ink">منتجات وباقات بركة للشفاء</h1>
             <p className="text-xs font-bold text-slate-600">اختاري باقة العسل للاطلاع على التفاصيل والطلب مباشرة</p>
           </div>
+
+
+
+
+
+
+
+
+
+
+          
           <div className="relative">
             <i className="fa-solid fa-magnifying-glass text-slate-400 absolute right-4 top-1/2 -translate-y-1/2"></i>
             <input
@@ -310,6 +379,18 @@
             />
           </div>
 
+
+
+
+
+
+
+
+
+
+
+
+          
           <div className="space-y-5">
             {list.map((prod) => {
               const basePrice = prod.options[0]?.price || 299;
@@ -372,6 +453,24 @@
       );
     };
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     // ================== 7. صفحة المنتج ==================
     const ProductDetailPage = ({ product, onOrderSuccess }) => {
       const [videoActive, setVideoActive] = React.useState(false);
@@ -484,6 +583,23 @@
 
       return (
         <main className="px-3 pt-5 space-y-6">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+
+          
           {/* 1. شاهد الفيديو */}
           <section className="space-y-3">
             <SectionBanner
@@ -523,6 +639,21 @@
             </div>
           </section>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
           {/* 2. شاهد الصور */}
           <section className="space-y-3">
             <SectionBanner
@@ -554,6 +685,21 @@
             </div>
           </section>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
           {/* 3. وصف المنتج */}
           <section className="space-y-3">
             <SectionBanner
@@ -584,6 +730,23 @@
             </div>
           </section>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
           {/* 4. شهادات وتجارب زبنائنا الكرام */}
           <section className="space-y-3">
             <SectionBanner
@@ -653,6 +816,27 @@
             </div>
           </section>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
           {/* 5. للطلب المرجو ملء الاستمارة أسفله */}
           <section id="order-form-box" className="space-y-4">
             <SectionBanner
@@ -772,12 +956,21 @@
               <div className="grid grid-cols-4 gap-2 pt-2 text-center text-[11px] font-extrabold text-slate-700">
                 <div><i className="fa-solid fa-truck text-lg text-slate-700 block mb-1"></i>توصيل سريع</div>
                 <div><i className="fa-regular fa-credit-card text-lg text-slate-700 block mb-1"></i>الدفع عند الإستلام</div>
-                <div><i className="fa-solid fa-shield-check text-lg text-slate-700 block mb-1"></i>الجودة مضمونة</div>
+                <div><i className="fa-solid fa-certificate text-lg text-slate-700 block mb-1"></i>الجودة مضمونة</div>
                 <div><i className="fa-solid fa-headset text-lg text-slate-700 block mb-1"></i>خدمة الزبناء ممتازة</div>
               </div>
             </div>
           </section>
 
+
+
+
+
+
+
+
+
+          
           {/* زر عائم ثابت */}
           <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-full max-w-md px-3">
             <button
@@ -789,10 +982,41 @@
               <i className="fa-solid fa-angles-up"></i>
             </button>
           </div>
+
+
+
+
+
+
+
+
+
+          
         </main>
       );
     };
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    
     // ================== 8. صفحة الترحيب والشكر ==================
     const ThankYouView = ({ order, onBack }) => (
       <div className="min-h-screen flex items-center justify-center p-4 bg-emerald-50">
@@ -824,6 +1048,23 @@
       </div>
     );
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    
     // ================== 9. التطبيق الرئيسي ==================
     function App() {
       const [selectedProduct, setSelectedProduct] = React.useState(null);
